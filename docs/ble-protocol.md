@@ -9,7 +9,7 @@ Who implements it:
 | Side | Where in the code |
 |---|---|
 | Firmware (reference) | `jimkhana-timer/firmware/src/main.cpp` |
-| App | `jimkhana-app/lib/core/ble/jimkhana_protocol.dart`, `lib/features/device/data/ble_timer_device.dart`, `lib/features/run/application/run_session_controller.dart` |
+| App | `jimkhana-app/lib/core/ble/jimkhana_protocol.dart`, `lib/features/device/data/ble_timer_device.dart`, `lib/features/run/application/run_session_controller.dart`, `lib/features/run/application/timer_wait.dart` |
 
 The UUIDs and formats are preliminary and may change before firmware version 1.0.
 
@@ -83,6 +83,15 @@ app ignores lines it does not know.
 | Command | Meaning |
 |---|---|
 | `RESET` | abort the run and return to the ready state; the timer replies with `READY` |
+| `WAIT` | the app does not know yet who is at the start (group mode, looking for the plate): instead of the ready colours both matrices show a red column running left and right |
+| `READY` | the wait is over: normal ready colours. The timer sends no event in reply |
+
+`WAIT` and `READY` change only the indication. A gate crossing during `WAIT`
+still starts the run, so the time is not lost if the plate is never found. A run
+in progress and errors (red, yellow) are shown as usual; the app sends `WAIT` as
+soon as a group run starts, so the column appears right after the finish. The
+timer forgets `WAIT` when the phone disconnects, and the app sends it again after
+reconnecting. Older firmware ignores both commands.
 
 A short press of the button on the timer does the same as `RESET`.
 

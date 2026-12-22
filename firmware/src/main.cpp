@@ -35,6 +35,10 @@ enum class State { SensorError, NoReflector, Waiting, Running };
 
 static volatile State state = State::SensorError;
 static volatile bool resetRequested = false;
+// The app asked to WAIT: it does not know yet who is at the start. Indication
+// only, a crossing still starts the run, so no time is lost if the app never
+// finds out. Cleared by READY from the app and when the phone disconnects.
+static volatile bool appWaiting = false;
 static uint32_t startUs = 0;
 static uint32_t cooldownFromUs = 0;
 static bool cooldown = false;
@@ -91,7 +95,8 @@ static LedMode desiredLeds() {
   if (awaitClear || (blockedSinceMs && now - blockedSinceMs >= NO_REFLECTION_MS)) {
     return LedMode::NoReflection;
   }
-  return state == State::Running ? LedMode::Running : LedMode::Waiting;
+  if (state == State::Running) return LedMode::Running;
+  return appWaiting ? LedMode::Wait : LedMode::Waiting;
 }
 
 static bool ledsDirty = true;
@@ -100,14 +105,17 @@ static void showState() { ledsDirty = true; }
 
 static void updateLeds() {
   static LedMode shown;
+  static int shownStep = 0;
   static uint32_t lastMs = 0;
   uint32_t now = millis();
   if (!ledsDirty && now - lastMs < 10) return;
   lastMs = now;
   LedMode mode = desiredLeds();
-  if (ledsDirty || mode != shown) {
-    ledsShow(mode);
+  int step = mode == LedMode::Wait ? now / WAIT_STEP_MS % ledsWaitSteps() : 0;
+  if (ledsDirty || mode != shown || step != shownStep) {
+    ledsShow(mode, step);
     shown = mode;
+    shownStep = step;
     ledsDirty = false;
   }
 }
@@ -121,7 +129,10 @@ static void enterWaiting() {
 // BLE callbacks run on the NimBLE task: only set a flag, loop() acts on it.
 class CommandCallbacks : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic *c) override {
-    if (c->getValue() == "RESET") resetRequested = true;
+    std::string cmd = c->getValue();
+    if (cmd == "RESET") resetRequested = true;
+    if (cmd == "WAIT") appWaiting = true;
+    if (cmd == "READY") appWaiting = false;  // no READY event in reply
   }
 };
 
@@ -134,7 +145,10 @@ class ServerCallbacks : public NimBLEServerCallbacks {
   }
   void onDisconnect(NimBLEServer *server) override {
     bleConnected = server->getConnectedCount() > 0;
-    if (!bleConnected) bleJustDisconnected = true;
+    if (!bleConnected) {
+      bleJustDisconnected = true;
+      appWaiting = false;
+    }
     NimBLEDevice::startAdvertising();
   }
 };

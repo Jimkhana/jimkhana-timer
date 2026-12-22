@@ -56,7 +56,7 @@ Power comes from a power bank through the board's USB-C port. The board's 5V pin
 
 Two 4×4 matrices, each DIN directly on its own GPIO (diagram: [wiring.svg](wiring.svg)). 3.3 V is borderline for the WS2812B: if the colours glitch, shorten the DIN wire or add a 74AHCT125 level shifter with a 330 Ω resistor in the data line and a 470–1000 µF capacitor on the matrix power supply. Details in [bom.md](bom.md).
 
-The firmware limits brightness itself: only one colour is lit at a time (yellow is mixed at reduced brightness), and the brightness is chosen so that both matrices together draw no more than `LED_CURRENT_BUDGET_MA` (370 mA by default, about 0.5 A for the whole timer). For 3×3 matrices set `LED_MATRIX_PIXELS 9`.
+The firmware limits brightness itself: only one colour is lit at a time (yellow is mixed at reduced brightness), and the brightness is chosen so that both matrices together draw no more than `LED_CURRENT_BUDGET_MA` (370 mA by default, about 0.5 A for the whole timer). For 3×3 matrices set `LED_MATRIX_PIXELS 9`. If the running red column comes out horizontal or broken, set `LED_MATRIX_ROTATED 1` or `LED_MATRIX_SERPENTINE 1`.
 
 Without a connected phone, timing is off and both matrices blink blue as a whole:
 
@@ -71,6 +71,7 @@ With a phone connected:
 | State | Front | Rear |
 |---|---|---|
 | Ready, clear to start | green | red |
+| The app is looking for the rider's plate (`WAIT` command, group mode); a crossing still starts the run | red column running left and right | same |
 | Run in progress | red | green |
 | No reflection: the beam has been blocked for longer than `NO_REFLECTION_MS` (2 s, IR beam only); a run in progress is reset (`FINISH RESET`) | yellow | yellow |
 | The sensor is not responding, or the IR beam has not seen the reflector since power-on (`ERROR SENSOR`, crossings are not counted) | red | red |

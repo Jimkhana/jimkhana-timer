@@ -53,6 +53,22 @@
 #define LED_CURRENT_BUDGET_MA 370
 #endif
 
+// Pixel order inside a matrix, used to draw a vertical column (WAIT). Default:
+// rows go left to right, DIN at a corner. SERPENTINE: every other row runs
+// backwards. ROTATED: the matrix is mounted a quarter turn, so what the wiring
+// calls a row stands upright (set it if the WAIT bar comes out horizontal).
+#ifndef LED_MATRIX_SERPENTINE
+#define LED_MATRIX_SERPENTINE 0
+#endif
+#ifndef LED_MATRIX_ROTATED
+#define LED_MATRIX_ROTATED 0
+#endif
+
+// How long the WAIT bar stays on one column, ms.
+#ifndef WAIT_STEP_MS
+#define WAIT_STEP_MS 120
+#endif
+
 // Beam blocked longer than this shows yellow on both matrices ("no
 // reflection": reflector not aimed or something stands in the gate), ms.
 // IR beam only; distance sensors cannot tell.

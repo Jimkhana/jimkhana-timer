@@ -92,6 +92,7 @@ For the first few seconds after the start, repeated crossings are not counted. T
 | Front / rear | State |
 |---|---|
 | **green** / red | **ready**: the beam is on the reflector, clear to start |
+| red column running left and right on both | group mode: the app is looking for the plate of the rider at the start. Once it is found, the timer turns green (ready). If you start anyway, the run is still timed |
 | red / green | run in progress |
 | **yellow / yellow** | no reflection: the beam has been blocked for more than 2 seconds; if a run is in progress, it is reset |
 | red / red | the sensor is not responding (broken wire, no 12 V at the sensor, faulty sensor) or has not seen the reflector since power-on |
@@ -123,5 +124,6 @@ For the first few seconds after the start, repeated crossings are not counted. T
 | Short press = reset the run, 3 s hold = BLE reset that also erases bonds | done |
 | Three blue blinks on BLE reset | done |
 | No phone connected: both matrices blink blue (double flash = no bonds, single = bonded but not connected), timing does not work | done |
+| Red running column on the app's `WAIT` command, until `READY` | done |
 | Yellow when the beam is blocked for more than 2 s (no reflection) | done (IR beam only) |
 | `Jimkhana-XXXX` name and pairing (bonding), so that the timer remembers the phone | done |

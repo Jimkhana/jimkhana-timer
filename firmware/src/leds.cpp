@@ -22,6 +22,28 @@ static void paint(Adafruit_NeoPixel &m, uint32_t color) {
   m.show();
 }
 
+// Side of the square matrix: 16 pixels -> 4, 9 -> 3.
+static constexpr int side(int n, int s = 1) {
+  return (s + 1) * (s + 1) > n ? s : side(n, s + 1);
+}
+static constexpr int SIDE = side(LED_MATRIX_PIXELS);
+static_assert(SIDE * SIDE == LED_MATRIX_PIXELS, "LED_MATRIX_PIXELS must be a square");
+
+static int pixelAt(int column, int row) {
+  int line = LED_MATRIX_ROTATED ? column : row;
+  int pos = LED_MATRIX_ROTATED ? row : column;
+  if (LED_MATRIX_SERPENTINE && line % 2) pos = SIDE - 1 - pos;
+  return line * SIDE + pos;
+}
+
+static void paintColumn(Adafruit_NeoPixel &m, int column, uint32_t color) {
+  m.clear();
+  for (int row = 0; row < SIDE; row++) m.setPixelColor(pixelAt(column, row), color);
+  m.show();
+}
+
+int ledsWaitSteps() { return SIDE > 1 ? 2 * (SIDE - 1) : 1; }
+
 void ledsBegin() {
   for (Adafruit_NeoPixel *m : {&front, &rear}) {
     m->begin();
@@ -31,7 +53,7 @@ void ledsBegin() {
   }
 }
 
-void ledsShow(LedMode mode) {
+void ledsShow(LedMode mode, int step) {
   const uint32_t red = Adafruit_NeoPixel::Color(255, 0, 0);
   const uint32_t green = Adafruit_NeoPixel::Color(0, 255, 0);
   const uint32_t blue = Adafruit_NeoPixel::Color(0, 0, 255);
@@ -42,6 +64,13 @@ void ledsShow(LedMode mode) {
       paint(front, green);
       paint(rear, red);
       break;
+    case LedMode::Wait: {
+      // 0 1 2 3 2 1, 0 1 2 3 2 1...
+      int column = step < SIDE ? step : ledsWaitSteps() - step;
+      paintColumn(front, column, red);
+      paintColumn(rear, column, red);
+      break;
+    }
     case LedMode::Running:
       paint(front, red);
       paint(rear, green);

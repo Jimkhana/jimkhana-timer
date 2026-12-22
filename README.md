@@ -95,6 +95,7 @@ Board: ESP32-C3 SuperMini or LilyGO T-Display S3 (~72 zł, `tdisplay-tfluna` / `
 ## How it works
 
 - **Ready:** front green, rear red (clear to start).
+- **App is looking for the rider's plate (group mode):** a red column runs left and right on both matrices.
 - **Run in progress:** front red, rear green.
 - **Sensor not responding:** both matrices red.
 - For 2 s after the finish, triggers are ignored so that a vehicle leaving the gate does not start a new run.
