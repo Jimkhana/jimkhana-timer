@@ -108,7 +108,7 @@ For the first few seconds after the start, repeated crossings are not counted. T
 | Yellow matrices | Aim the reflector (see above). Check that nothing stands between the sensor and the reflector and that the reflector is no more than 2 m away. Wipe the sensor lens and the reflector |
 | Both matrices red | Aim the reflector (see above). If that does not help, check the sensor cable and that the MT3608 is set to 12 V. The timer retries by itself every second |
 | Nothing is lit, no backlight | The power bank is off or empty |
-| The backlight is on, but the matrices are dark or blink in odd colours | Check the matrix DIN wire. If the colours are wrong, shorten the DIN wire or add a 74AHCT125 level shifter (see [bom.md](bom.md)) |
+| The backlight is on, but the matrices are dark or blink in odd colours | Check the matrix DIN wire. If the colours are wrong, shorten the DIN wire (see [bom.md](bom.md)) |
 | The matrices keep blinking blue and the app does not see the timer | Reset Bluetooth (hold the button for 3 s), delete "Jimkhana-XXXX" in the phone's Bluetooth settings, search again |
 | The timer stops right after the start | The beam is blocked twice in a row (a wheel, a leg). Raise or lower the beam so that it hits the main body of the vehicle |
 | The timer triggers when the vehicle leaves the gate, not when it enters | The firmware was built for the other sensor output type: `beam` is for NO (E3F), `beam-nc` is for NC (Chux G18), see [sensors.md](sensors.md) |
