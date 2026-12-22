@@ -1,0 +1,94 @@
+# Jimkhana timer BLE protocol
+
+This is a copy of the shared protocol description (the main version is kept in
+the project's shared documentation folder, `docs/protocols/ble.md`). This
+firmware is the reference implementation.
+
+Who implements it:
+
+| Side | Where in the code |
+|---|---|
+| Firmware (reference) | `jimkhana-timer/firmware/src/main.cpp` |
+| App | `jimkhana-app/lib/core/ble/jimkhana_protocol.dart`, `lib/features/device/data/ble_timer_device.dart`, `lib/features/run/application/run_session_controller.dart` |
+
+The UUIDs and formats are preliminary and may change before firmware version 1.0.
+
+## Discovery and connection
+
+- Name: `Jimkhana-XXXX`, where XXXX is the last two bytes of the BLE MAC in hex
+  (for example `Jimkhana-3FA2`). The name is sent in the scan response; the main
+  advertising packet carries only the service UUID, so searching by UUID is more
+  reliable. The app searches by UUID or by the `Jimkhana` prefix.
+- Advertising uses legacy BLE 4.x packets (on Android, scan with `legacy: true`).
+- After connecting, the timer requests Just Works pairing with bonding (no
+  MITM, Secure Connections) and remembers the phone. Holding the button for 3 s
+  erases all bonds.
+- Without a connected phone the timer does not measure: gate crossings are
+  ignored, and a run in progress is dropped without an event if the connection
+  is lost.
+
+## Service
+
+| | UUID | Properties |
+|---|---|---|
+| Jimkhana service | `6a1b0001-4a49-4d4b-8000-00805f9b34fb` | |
+| Events | `6a1b0002-4a49-4d4b-8000-00805f9b34fb` | read, notify |
+| Command | `6a1b0003-4a49-4d4b-8000-00805f9b34fb` | write |
+| Info | `6a1b0004-4a49-4d4b-8000-00805f9b34fb` | read |
+
+## Events
+
+UTF-8 text strings with no line break. The characteristic value is the last
+event sent, and it can be read right after connecting.
+
+| Event | Format | Meaning |
+|---|---|---|
+| Ready | `READY` | the device is waiting for a start; also sent when a phone connects |
+| Start | `START` | the gate was crossed, timing has started |
+| Finish | `FINISH <ms>` | the run is over, time in milliseconds (integer). `READY` follows |
+| Run reset | `FINISH RESET` | the run was dropped without a time: the beam was blocked for more than 2 s during the run (`NO_REFLECTION_MS`). `READY` will follow. The app saves a failed run without a time (status "Reset"); it is not uploaded to the server |
+| Sensor error | `ERROR SENSOR` | the sensor is not responding, or the IR beam has not seen the reflector since power-on. `READY` is sent after recovery |
+
+Firmware time windows (`firmware/include/config.h`): repeated triggers are
+ignored for 3 s after `START` (`ARM_DELAY_MS`) and for 2 s after the finish
+(`COOLDOWN_MS`).
+
+### How the app interprets events
+
+- `READY` right after `FINISH` does not clear the result screen.
+- `READY` during a run: the run was aborted (the `RESET` command or the button on the timer).
+- An unknown string is ignored, so that new firmware does not break an old app.
+- The value read on connection: `READY`, `FINISH <ms>` and `FINISH RESET`
+  mean "ready" (an old finish does not create the run again), `ERROR SENSOR`
+  means an error, and `START` means a run is in progress without us, so the app
+  waits for the next event.
+- If the connection is lost during a run, or the `RESET` command is not sent
+  within 2 s, the app resets the run itself.
+
+## Timer information (Info)
+
+UTF-8 text, lines separated by a line break; currently there is one:
+
+| Line | Meaning |
+|---|---|
+| `SENSOR <model>` | what the timer measures with: `IRBeam-NO`, `IRBeam-NC`, `TFminiPlus`, `TFLuna`, `VL53L1X`, `HCSR04` (`JK_SENSOR_MODEL` in `firmware/include/config.h`) |
+
+The app reads Info after connecting and stores
+`sensor = "Jimkhana-<model>"` in every run (for a manual run without a timer:
+`Manual`). For firmware without this characteristic it is just `Jimkhana`. The
+app ignores lines it does not know.
+
+## Commands (Command)
+
+| Command | Meaning |
+|---|---|
+| `RESET` | abort the run and return to the ready state; the timer replies with `READY` |
+
+A short press of the button on the timer does the same as `RESET`.
+
+## How to change the protocol
+
+1. A new event or command is described here first.
+2. The firmware and the app change together; the app must safely ignore strings
+   it does not know.
+3. Update the main version in the shared documentation folder.

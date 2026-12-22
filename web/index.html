@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimkhana Installer</title>
+<meta name="description" content="Flash the Jimkhana timer from the browser: choose the board and the sensor, connect USB, press the flash button.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --text: #18181b; --muted: #5f5f66;
+    --line: #dedcd6; --accent: #1f9d55; --accent-text: #ffffff; --warn: #a15c00;
+    --sel: #e8f5ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --card: #1d1d20; --text: #ececee; --muted: #a0a0a8;
+      --line: #313136; --accent: #2fbf6c; --accent-text: #0b130e; --warn: #f0a63c;
+      --sel: #183324;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --card: #1d1d20; --text: #ececee; --muted: #a0a0a8;
+    --line: #313136; --accent: #2fbf6c; --accent-text: #0b130e; --warn: #f0a63c;
+    --sel: #183324;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h1 small { font-weight: 400; color: var(--muted); font-size: 16px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  p, li { color: var(--muted); }
+  .lead { margin: 0 0 8px; }
+  .step { display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+    align-items: center; justify-content: center; background: var(--text);
+    color: var(--bg); font-size: 14px; margin-right: 8px; }
+  .opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .opt { display: block; border: 1px solid var(--line); background: var(--card);
+    border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt b { display: block; color: var(--text); font-weight: 600; }
+  .opt span { font-size: 14px; color: var(--muted); }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--sel);
+    box-shadow: 0 0 0 1px var(--accent) inset; }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; margin-top: 12px; }
+  .chosen { margin: 0 0 16px; color: var(--text); }
+  .chosen code { font-size: 14px; color: var(--muted); }
+  button.go { font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-text);
+    border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer; }
+  button.go:hover { filter: brightness(1.05); }
+  .note { font-size: 14px; color: var(--warn); margin: 12px 0 0; }
+  .err { color: var(--warn); }
+  /* Until the installer script loads, show only the button. */
+  esp-web-install-button:not(:defined) [slot=unsupported],
+  esp-web-install-button:not(:defined) [slot=not-allowed] { display: none; }
+  [slot=unsupported], [slot=not-allowed] { display: block; }
+  ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jimkhana <small>open timer for timed runs</small></h1>
+  <p class="lead">Flash the timer right from the browser, no PlatformIO and no command line. You need a computer with Chrome or Edge and a USB data cable.</p>
+
+  <h2><span class="step">1</span>Board</h2>
+  <div class="opts" id="boards"></div>
+
+  <h2><span class="step">2</span>Sensor</h2>
+  <div class="opts" id="sensors"></div>
+
+  <h2><span class="step">3</span>Flash</h2>
+  <div class="panel">
+    <p class="chosen" id="chosen">Loading the firmware list…</p>
+    <esp-web-install-button id="install" hidden>
+      <button class="go" slot="activate">Connect and flash</button>
+      <span slot="unsupported" class="err">This browser cannot access USB ports. Open the page in Chrome or Edge on a computer (Windows, macOS, Linux). Phones and Firefox/Safari will not work.</span>
+      <span slot="not-allowed" class="err">The page must be opened over https.</span>
+    </esp-web-install-button>
+    <p class="note" id="sensor-note" hidden></p>
+  </div>
+
+  <h2>How to flash</h2>
+  <ol>
+    <li>Connect the board to the computer with a USB-C cable. A charge-only cable will not work.</li>
+    <li>Press “Connect and flash” and choose the board's port in the browser window (usually “USB JTAG/serial debug unit” or “USB Serial”).</li>
+    <li>Agree to erase the memory when flashing for the first time, and wait for 100%.</li>
+    <li>Press <b>RESET</b> on the board (or reconnect the cable): the timer starts and both matrices blink blue while it waits for a phone.</li>
+  </ol>
+
+  <h2>If it does not work</h2>
+  <ul>
+    <li><b>The port is not in the list.</b> Hold <b>BOOT</b> on the board, connect USB, release BOOT and try again. The ESP32-C3 SuperMini needs no driver.</li>
+    <li><b>Flashing was interrupted.</b> Try again while holding BOOT, as above, and use another cable or a port without a USB hub.</li>
+    <li><b>See what the timer reports.</b> Connect with the button above and choose “Logs &amp; Console”: it shows the events <code>READY</code>, <code>START</code>, <code>FINISH</code>.</li>
+  </ul>
+
+  <footer>
+    <span id="version"></span>
+    Source code and manual build: <a href="https://github.com/Jimkhana/jimkhana-timer">github.com/Jimkhana/jimkhana-timer</a>. MIT license.
+  </footer>
+</main>
+
+<script>
+  // Labels for the <board>-<sensor> environments. Unknown names from
+  // firmware/index.json still show up, under their raw name.
+  const BOARDS = {
+    c3: ["ESP32-C3 SuperMini", "Main board, BLE 5"],
+    tdisplay: ["LilyGO T-Display S3", "The display is not used"],
+  };
+  const SENSORS = {
+    beam: ["IR beam with reflector, NO", "E3F-R2N1. Recommended"],
+    "beam-nc": ["IR beam with reflector, NC", "Chux G18-3B2NC"],
+    tfmini: ["TFmini Plus lidar", "UART, up to 12 m"],
+    tfluna: ["TF-Luna lidar", "UART, up to 8 m"],
+    vl53l1x: ["ToF VL53L1X", "I2C, up to 4 m"],
+    hcsr04: ["Ultrasonic", "HC-SR04, JSN-SR04T"],
+  };
+  const NOTES = {
+    beam: "For a sensor with an NO (normally open) output, like the E3F-R2N1. If the timer starts when the vehicle leaves the gate rather than when it enters, your sensor is NC: choose “IR beam with reflector, NC”.",
+    "beam-nc": "For a sensor with an NC (normally closed) output, like the Chux G18-3B2NC. If the timer starts when the vehicle leaves the gate rather than when it enters, your sensor is NO: choose “IR beam with reflector, NO”.",
+    tfmini: "The trigger threshold is 3 m: place the far post of the gate more than 3 m away, or build from source with your own TRIGGER_CM.",
+    tfluna: "The trigger threshold is 3 m: place the far post of the gate more than 3 m away, or build from source with your own TRIGGER_CM.",
+    vl53l1x: "The trigger threshold is 2 m: the far post of the gate must be more than 2 m away.",
+    hcsr04: "The trigger threshold is 2 m: the far post of the gate must be more than 2 m away.",
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const remember = (k, v) => { try { localStorage.setItem("jk-" + k, v); } catch (e) {} };
+  const recall = (k) => { try { return localStorage.getItem("jk-" + k); } catch (e) { return null; } };
+  let builds = [];
+
+  function option(group, value, [title, sub], checked) {
+    const label = document.createElement("label");
+    label.className = "opt";
+    label.innerHTML = `<input type="radio" name="${group}" value="${value}"><b></b><span></span>`;
+    label.querySelector("b").textContent = title;
+    label.querySelector("span").textContent = sub;
+    label.querySelector("input").checked = checked;
+    return label;
+  }
+
+  const picked = (group) => document.querySelector(`input[name=${group}]:checked`)?.value;
+
+  function renderSensors() {
+    const board = picked("board");
+    const available = builds.filter((b) => b.board === board).map((b) => b.sensor);
+    const all = [...new Set([...Object.keys(SENSORS).filter((s) => builds.some((b) => b.sensor === s)),
+                             ...builds.map((b) => b.sensor)])];
+    let current = picked("sensor") || recall("sensor");
+    if (!available.includes(current)) current = available[0];
+    const box = $("sensors");
+    box.replaceChildren(...all.map((s) => {
+      const el = option("sensor", s, SENSORS[s] || [s, ""], s === current);
+      el.querySelector("input").disabled = !available.includes(s);
+      return el;
+    }));
+    update();
+  }
+
+  function update() {
+    const board = picked("board"), sensor = picked("sensor");
+    const build = builds.find((b) => b.board === board && b.sensor === sensor);
+    const btn = $("install");
+    if (!build) { btn.hidden = true; $("chosen").textContent = "There is no ready-made firmware for this board."; return; }
+    remember("board", board); remember("sensor", sensor);
+    btn.setAttribute("manifest", `firmware/${build.env}.json`);
+    btn.hidden = false;
+    const [bt] = BOARDS[board] || [board], [st] = SENSORS[sensor] || [sensor];
+    $("chosen").innerHTML = "";
+    $("chosen").append(`${bt} + ${st} `, Object.assign(document.createElement("code"), { textContent: build.env }));
+    const note = NOTES[sensor];
+    $("sensor-note").hidden = !note;
+    $("sensor-note").textContent = note || "";
+  }
+
+  fetch("firmware/index.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((index) => {
+      builds = index.builds;
+      $("version").textContent = `Firmware ${index.version}.`;
+      const boards = [...new Set(builds.map((b) => b.board))]
+        .sort((a, b) => (a in BOARDS ? Object.keys(BOARDS).indexOf(a) : 99) - (b in BOARDS ? Object.keys(BOARDS).indexOf(b) : 99));
+      const saved = recall("board");
+      const current = boards.includes(saved) ? saved : boards[0];
+      $("boards").replaceChildren(...boards.map((b) => option("board", b, BOARDS[b] || [b, ""], b === current)));
+      renderSensors();
+    })
+    .catch(() => {
+      $("chosen").textContent = "Could not load the firmware list (firmware/index.json). Reload the page later.";
+      $("chosen").className = "chosen err";
+    });
+
+  $("boards").addEventListener("change", renderSensors);
+  $("sensors").addEventListener("change", update);
+</script>
+</body>
+</html>
