@@ -49,7 +49,4 @@ GateSensor *createSensor();
 
 // Driver factories (one per .cpp in src/sensors/).
 GateSensor *createBeam();
-GateSensor *createTfmini();
-GateSensor *createTfluna();
-GateSensor *createVl53l1x();
 GateSensor *createHcSr04();

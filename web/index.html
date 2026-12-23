@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jimkhana Installer</title>
-<meta name="description" content="Flash the Jimkhana timer from the browser: choose the board and the sensor, connect USB, press the flash button.">
+<meta name="description" content="Flash the Jimkhana timer from the browser: choose the sensor, connect USB, press the flash button.">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <style>
   :root {
@@ -47,7 +47,6 @@
   .opt:has(input:checked) { border-color: var(--accent); background: var(--sel);
     box-shadow: 0 0 0 1px var(--accent) inset; }
   .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .opt:has(input:disabled) { opacity: .45; cursor: not-allowed; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
     padding: 20px; margin-top: 12px; }
   .chosen { margin: 0 0 16px; color: var(--text); }
@@ -71,15 +70,12 @@
 <body>
 <main>
   <h1>Jimkhana <small>open timer for timed runs</small></h1>
-  <p class="lead">Flash the timer right from the browser, no PlatformIO and no command line. You need a computer with Chrome or Edge and a USB data cable.</p>
+  <p class="lead">Flash the timer right from the browser, no PlatformIO and no command line. You need an ESP32-C3 SuperMini, a computer with Chrome or Edge and a USB data cable.</p>
 
-  <h2><span class="step">1</span>Board</h2>
-  <div class="opts" id="boards"></div>
-
-  <h2><span class="step">2</span>Sensor</h2>
+  <h2><span class="step">1</span>Sensor</h2>
   <div class="opts" id="sensors"></div>
 
-  <h2><span class="step">3</span>Flash</h2>
+  <h2><span class="step">2</span>Flash</h2>
   <div class="panel">
     <p class="chosen" id="chosen">Loading the firmware list…</p>
     <esp-web-install-button id="install" hidden>
@@ -112,26 +108,16 @@
 </main>
 
 <script>
-  // Labels for the <board>-<sensor> environments. Unknown names from
+  // Labels for the c3-<sensor> environments. Unknown names from
   // firmware/index.json still show up, under their raw name.
-  const BOARDS = {
-    c3: ["ESP32-C3 SuperMini", "Main board, BLE 5"],
-    tdisplay: ["LilyGO T-Display S3", "The display is not used"],
-  };
   const SENSORS = {
     beam: ["IR beam with reflector, NO", "E3F-R2N1. Recommended"],
     "beam-nc": ["IR beam with reflector, NC", "Chux G18-3B2NC"],
-    tfmini: ["TFmini Plus lidar", "UART, up to 12 m"],
-    tfluna: ["TF-Luna lidar", "UART, up to 8 m"],
-    vl53l1x: ["ToF VL53L1X", "I2C, up to 4 m"],
     hcsr04: ["Ultrasonic", "HC-SR04, JSN-SR04T"],
   };
   const NOTES = {
     beam: "For a sensor with an NO (normally open) output, like the E3F-R2N1. If the timer starts when the vehicle leaves the gate rather than when it enters, your sensor is NC: choose “IR beam with reflector, NC”.",
     "beam-nc": "For a sensor with an NC (normally closed) output, like the Chux G18-3B2NC. If the timer starts when the vehicle leaves the gate rather than when it enters, your sensor is NO: choose “IR beam with reflector, NO”.",
-    tfmini: "The trigger threshold is 3 m: place the far post of the gate more than 3 m away, or build from source with your own TRIGGER_CM.",
-    tfluna: "The trigger threshold is 3 m: place the far post of the gate more than 3 m away, or build from source with your own TRIGGER_CM.",
-    vl53l1x: "The trigger threshold is 2 m: the far post of the gate must be more than 2 m away.",
     hcsr04: "The trigger threshold is 2 m: the far post of the gate must be more than 2 m away.",
   };
 
@@ -153,32 +139,26 @@
   const picked = (group) => document.querySelector(`input[name=${group}]:checked`)?.value;
 
   function renderSensors() {
-    const board = picked("board");
-    const available = builds.filter((b) => b.board === board).map((b) => b.sensor);
-    const all = [...new Set([...Object.keys(SENSORS).filter((s) => builds.some((b) => b.sensor === s)),
-                             ...builds.map((b) => b.sensor)])];
-    let current = picked("sensor") || recall("sensor");
-    if (!available.includes(current)) current = available[0];
-    const box = $("sensors");
-    box.replaceChildren(...all.map((s) => {
-      const el = option("sensor", s, SENSORS[s] || [s, ""], s === current);
-      el.querySelector("input").disabled = !available.includes(s);
-      return el;
-    }));
+    const available = builds.map((b) => b.sensor);
+    const all = [...Object.keys(SENSORS).filter((s) => available.includes(s)),
+                 ...available.filter((s) => !(s in SENSORS))];
+    const saved = recall("sensor");
+    const current = all.includes(saved) ? saved : all[0];
+    $("sensors").replaceChildren(...all.map((s) => option("sensor", s, SENSORS[s] || [s, ""], s === current)));
     update();
   }
 
   function update() {
-    const board = picked("board"), sensor = picked("sensor");
-    const build = builds.find((b) => b.board === board && b.sensor === sensor);
+    const sensor = picked("sensor");
+    const build = builds.find((b) => b.sensor === sensor);
     const btn = $("install");
-    if (!build) { btn.hidden = true; $("chosen").textContent = "There is no ready-made firmware for this board."; return; }
-    remember("board", board); remember("sensor", sensor);
+    if (!build) { btn.hidden = true; $("chosen").textContent = "There is no ready-made firmware."; return; }
+    remember("sensor", sensor);
     btn.setAttribute("manifest", `firmware/${build.env}.json`);
     btn.hidden = false;
-    const [bt] = BOARDS[board] || [board], [st] = SENSORS[sensor] || [sensor];
+    const [title] = SENSORS[sensor] || [sensor];
     $("chosen").innerHTML = "";
-    $("chosen").append(`${bt} + ${st} `, Object.assign(document.createElement("code"), { textContent: build.env }));
+    $("chosen").append(`${title} `, Object.assign(document.createElement("code"), { textContent: build.env }));
     const note = NOTES[sensor];
     $("sensor-note").hidden = !note;
     $("sensor-note").textContent = note || "";
@@ -189,11 +169,6 @@
     .then((index) => {
       builds = index.builds;
       $("version").textContent = `Firmware ${index.version}.`;
-      const boards = [...new Set(builds.map((b) => b.board))]
-        .sort((a, b) => (a in BOARDS ? Object.keys(BOARDS).indexOf(a) : 99) - (b in BOARDS ? Object.keys(BOARDS).indexOf(b) : 99));
-      const saved = recall("board");
-      const current = boards.includes(saved) ? saved : boards[0];
-      $("boards").replaceChildren(...boards.map((b) => option("board", b, BOARDS[b] || [b, ""], b === current)));
       renderSensors();
     })
     .catch(() => {
@@ -201,7 +176,6 @@
       $("chosen").className = "chosen err";
     });
 
-  $("boards").addEventListener("change", renderSensors);
   $("sensors").addEventListener("change", update);
 </script>
 </body>

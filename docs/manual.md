@@ -112,7 +112,7 @@ For the first few seconds after the start, repeated crossings are not counted. T
 | The backlight is on, but the matrices are dark or blink in odd colours | Check the matrix DIN wire. If the colours are wrong, shorten the DIN wire (see [bom.md](bom.md)) |
 | The matrices keep blinking blue and the app does not see the timer | Reset Bluetooth (hold the button for 3 s), delete "Jimkhana-XXXX" in the phone's Bluetooth settings, search again |
 | The timer stops right after the start | The beam is blocked twice in a row (a wheel, a leg). Raise or lower the beam so that it hits the main body of the vehicle |
-| The timer triggers when the vehicle leaves the gate, not when it enters | The firmware was built for the other sensor output type: `beam` is for NO (E3F), `beam-nc` is for NC (Chux G18), see [sensors.md](sensors.md) |
+| The timer triggers when the vehicle leaves the gate, not when it enters | The firmware was built for the other sensor output type: `c3-beam` is for NO (E3F), `c3-beam-nc` is for NC (Chux G18), see [sensors.md](sensors.md) |
 
 ---
 

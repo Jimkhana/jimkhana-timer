@@ -1,38 +1,10 @@
 #pragma once
-// Jimkhana build configuration.
-//
-// Build from what you have: pick the board and the gate sensor, flash, done.
-// Each PlatformIO environment is one board + sensor combination, named
-// <board>-<sensor>:
-//
-//   pio run -e c3-beam -t upload        // ESP32-C3 SuperMini + IR beam
-//   pio run -e c3-tfmini -t upload      // ESP32-C3 SuperMini + TFmini Plus lidar
-//   pio run -e tdisplay-vl53l1x ...     // T-Display S3 + VL53L1X ToF
-//
-// boards:  c3 (ESP32-C3 SuperMini, main target), tdisplay (LilyGO T-Display S3)
-// sensors: beam, tfmini, tfluna, vl53l1x, hcsr04
-//
-// You can also force the sensor here (JK_SENSOR) and keep any environment.
-// Wiring: docs/sensors.md. Pins: include/pins.h.
+// Jimkhana build configuration. The sensor is set by the PlatformIO
+// environment (see platformio.ini). Wiring: docs/sensors.md.
 
-// Boards (set by the environment, because the board also picks the chip).
-#define BOARD_C3_SUPERMINI 1
-#define BOARD_TDISPLAY_S3  2
+#define SENSOR_BEAM   1  // IR beam to a reflector, NPN open collector
+#define SENSOR_HCSR04 2  // ultrasonic, trigger/echo
 
-#ifndef JK_BOARD
-#error "JK_BOARD is not set: build one of the environments in platformio.ini"
-#endif
-
-// Sensors.
-#define SENSOR_BEAM    1  // IR beam to a reflector, NPN open collector
-#define SENSOR_TFMINI  2  // distance, UART
-#define SENSOR_VL53L1X 3  // distance, I2C
-#define SENSOR_HCSR04  4  // distance, trigger/echo
-#define SENSOR_TFLUNA  5  // distance, UART (same protocol as TFmini Plus)
-
-// Uncomment to override the environment:
-// #undef JK_SENSOR
-// #define JK_SENSOR SENSOR_TFMINI
 #ifndef JK_SENSOR
 #define JK_SENSOR SENSOR_BEAM
 #endif
@@ -71,7 +43,7 @@
 
 // Beam blocked longer than this shows yellow on both matrices ("no
 // reflection": reflector not aimed or something stands in the gate), ms.
-// IR beam only; distance sensors cannot tell.
+// IR beam only; the ultrasonic sensor cannot tell.
 #ifndef NO_REFLECTION_MS
 #define NO_REFLECTION_MS 2000
 #endif
@@ -106,7 +78,7 @@
 #define BEAM_NC 1  // normally closed: output pulls LOW while the beam is clear
 
 // E3F-R2N1 (the BOM sensor) is NO: the default. Chux G18-3B2NC is NC: build
-// a *-beam-nc environment. The type cannot be detected at runtime: with no
+// the c3-beam-nc environment. The type cannot be detected at runtime: with no
 // reflector in front of it an NO sensor looks exactly like a clear NC one.
 #ifndef BEAM_OUTPUT
 #define BEAM_OUTPUT BEAM_NO
@@ -118,24 +90,11 @@
 #endif
 
 // ---------------------------------------------------------------------------
-// Distance sensors: the gate counts as blocked when something is closer than
+// Ultrasonic: the gate counts as blocked when something is closer than
 // TRIGGER_CM. Set it a bit shorter than the distance to the far side of the
-// gate (cone, post, wall), or the far side itself will trigger. Defaults sit
-// inside each sensor's reliable outdoor range.
+// gate (cone, post, wall), or the far side itself will trigger.
 #ifndef TRIGGER_CM
-#if JK_SENSOR == SENSOR_TFMINI || JK_SENSOR == SENSOR_TFLUNA
-#define TRIGGER_CM 300
-#elif JK_SENSOR == SENSOR_VL53L1X
 #define TRIGGER_CM 200
-#else
-#define TRIGGER_CM 200
-#endif
-#endif
-
-// VL53L1X timing budget, us. 33000 is the minimum for long distance mode
-// (~30 readings/s). Larger budget: longer range, slower response.
-#ifndef VL53L1X_BUDGET_US
-#define VL53L1X_BUDGET_US 33000
 #endif
 
 // HC-SR04: one ping every HCSR04_PERIOD_US, echo longer than
@@ -155,12 +114,6 @@
 #define JK_SENSOR_MODEL "IRBeam-NC"
 #elif JK_SENSOR == SENSOR_BEAM
 #define JK_SENSOR_MODEL "IRBeam-NO"
-#elif JK_SENSOR == SENSOR_TFMINI
-#define JK_SENSOR_MODEL "TFminiPlus"
-#elif JK_SENSOR == SENSOR_TFLUNA
-#define JK_SENSOR_MODEL "TFLuna"
-#elif JK_SENSOR == SENSOR_VL53L1X
-#define JK_SENSOR_MODEL "VL53L1X"
 #elif JK_SENSOR == SENSOR_HCSR04
 #define JK_SENSOR_MODEL "HCSR04"
 #else

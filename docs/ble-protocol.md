@@ -71,7 +71,7 @@ UTF-8 text, lines separated by a line break; currently there is one:
 
 | Line | Meaning |
 |---|---|
-| `SENSOR <model>` | what the timer measures with: `IRBeam-NO`, `IRBeam-NC`, `TFminiPlus`, `TFLuna`, `VL53L1X`, `HCSR04` (`JK_SENSOR_MODEL` in `firmware/include/config.h`) |
+| `SENSOR <model>` | what the timer measures with: `IRBeam-NO`, `IRBeam-NC`, `HCSR04` (`JK_SENSOR_MODEL` in `firmware/include/config.h`) |
 
 The app reads Info after connecting and stores
 `sensor = "Jimkhana-<model>"` in every run (for a manual run without a timer:

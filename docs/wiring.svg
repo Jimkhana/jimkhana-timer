@@ -79,9 +79,9 @@
 <text x="322" y="394" font-size="11" fill="#999" text-anchor="end" font-weight="normal">do not connect</text>
 <text x="322" y="424" font-size="11" fill="#999" text-anchor="end" font-weight="normal">do not connect</text>
 <polyline points="510,300 530,300" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="535" y="304" font-size="11" fill="#999" text-anchor="start" font-weight="normal">SDA (spare, I2C)</text>
+<text x="535" y="304" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
 <polyline points="510,330 530,330" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="535" y="334" font-size="11" fill="#999" text-anchor="start" font-weight="normal">SCL (spare, I2C)</text>
+<text x="535" y="334" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
 <polyline points="510,360 530,360" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="535" y="364" font-size="11" fill="#999" text-anchor="start" font-weight="normal">strapping, do not use</text>
 <polyline points="510,390 530,390" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
@@ -89,9 +89,9 @@
 <polyline points="510,420 530,420" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="535" y="424" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
 <polyline points="510,450 530,450" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="535" y="454" font-size="11" fill="#999" text-anchor="start" font-weight="normal">RX (spare, lidar)</text>
+<text x="535" y="454" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
 <polyline points="510,480 530,480" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="535" y="484" font-size="11" fill="#999" text-anchor="start" font-weight="normal">TX (spare, lidar)</text>
+<text x="535" y="484" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
 <rect x="610" y="90" width="170" height="130" rx="6" fill="#0b3d91" stroke="#06275c" stroke-width="2"/>
 <text x="695" y="120" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">MT3608</text>
 <text x="695" y="140" font-size="11" fill="#cfe0ff" text-anchor="middle" font-weight="normal">boost 5 → 12 V</text>

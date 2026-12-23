@@ -1,4 +1,4 @@
-# Builds every <board>-<sensor> environment, merges each into one image and
+# Builds every environment, merges each into one image and
 #  - always: uploads the images as a workflow artifact (Actions > run > Artifacts)
 #  - on main and on v* tags: publishes the browser installer to GitHub Pages
 #    (https://install.jimkhana.com; Settings > Pages > Source: GitHub Actions)
@@ -141,5 +141,5 @@ jobs:
           generate_release_notes: true
           body: |
             Flash from the browser: https://install.jimkhana.com/
-            Or manually: write the whole `jimkhana-<board>-<sensor>-*.bin` file at address 0x0
+            Or manually: write the whole `jimkhana-c3-<sensor>-*.bin` file at address 0x0
             (`esptool.py write_flash 0x0 <file>` or https://espressif.github.io/esptool-js/).

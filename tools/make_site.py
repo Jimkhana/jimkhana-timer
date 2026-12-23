@@ -4,11 +4,10 @@
     tools/make_site.py <bins_dir> <out_dir> <version>
 
 <bins_dir> holds one merged image per PlatformIO environment, named
-<env>.bin (env = <board>-<sensor>, e.g. c3-beam). The script copies the
+<env>.bin (env = c3-<sensor>, e.g. c3-beam). The script copies the
 installer (web/) to the root of <out_dir>, puts each image under firmware/
 with an ESP Web Tools manifest next to it, and writes firmware/index.json,
-which the installer reads to offer only the combinations that were actually
-built.
+which the installer reads to offer only the sensors that were actually built.
 Served by GitHub Pages at install.jimkhana.com (custom domain in Settings > Pages).
 SPDX-License-Identifier: MIT
 """
@@ -17,8 +16,7 @@ import pathlib
 import shutil
 import sys
 
-# PlatformIO board prefix -> chip family as ESP Web Tools names it.
-CHIP = {"c3": "ESP32-C3", "tdisplay": "ESP32-S3"}
+PREFIX = "c3-"
 
 
 def main(bins_dir, out_dir, version):
@@ -33,9 +31,9 @@ def main(bins_dir, out_dir, version):
     builds = []
     for image in sorted(bins.glob("*.bin")):
         env = image.stem
-        board, _, sensor = env.partition("-")
-        if board not in CHIP or not sensor:
-            sys.exit(f"{image.name}: expected <board>-<sensor>.bin with board in {sorted(CHIP)}")
+        sensor = env.removeprefix(PREFIX)
+        if sensor in (env, ""):
+            sys.exit(f"{image.name}: expected {PREFIX}<sensor>.bin")
         shutil.copy(image, fw / image.name)
         manifest = {
             "name": f"Jimkhana ({env})",
@@ -44,12 +42,12 @@ def main(bins_dir, out_dir, version):
             # The timer does not speak Improv Wi-Fi: do not wait for it.
             "new_install_improv_wait_time": 0,
             "builds": [{
-                "chipFamily": CHIP[board],
+                "chipFamily": "ESP32-C3",
                 "parts": [{"path": image.name, "offset": 0}],
             }],
         }
         (fw / f"{env}.json").write_text(json.dumps(manifest, indent=2) + "\n")
-        builds.append({"env": env, "board": board, "sensor": sensor,
+        builds.append({"env": env, "sensor": sensor,
                        "size": image.stat().st_size})
 
     if not builds:

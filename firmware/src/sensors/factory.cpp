@@ -7,12 +7,6 @@
 GateSensor *createSensor() {
 #if JK_SENSOR == SENSOR_BEAM
   return createBeam();
-#elif JK_SENSOR == SENSOR_TFMINI
-  return createTfmini();
-#elif JK_SENSOR == SENSOR_TFLUNA
-  return createTfluna();
-#elif JK_SENSOR == SENSOR_VL53L1X
-  return createVl53l1x();
 #elif JK_SENSOR == SENSOR_HCSR04
   return createHcSr04();
 #else

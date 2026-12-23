@@ -4,7 +4,7 @@
 // output switches. The edge is caught by a GPIO interrupt, so the timestamp
 // is accurate to microseconds (the sensor itself adds ~1 ms response time).
 //
-// NO or NC output is set by BEAM_OUTPUT (config.h, or a *-beam-nc build).
+// NO or NC output is set by BEAM_OUTPUT (config.h, or the c3-beam-nc build).
 #include "sensor.h"
 
 #include "config.h"
