@@ -2,23 +2,11 @@
 
 **Open timer for timed runs.** A sensor detects each pass through the timing gate, the device itself measures the time, and a phone receives the events over Bluetooth LE. It works for any run against the clock where something or someone crosses a line: motorcycles, cars, karts, bicycles, running, and so on.
 
-## What is open
-
-| Part | License |
-|---|---|
-| Firmware (`firmware/`) | MIT |
-| Wiring and hardware docs (`docs/`) | MIT |
-| Timer enclosure (`hardware/enclosure-slim/`) | CC BY-SA 4.0 ([hardware/LICENSE](hardware/LICENSE)): the ESP32 mount is based on someone else's model under this license, see [Credits](hardware/README.md#credits) |
-| Reflector mount (`hardware/Reflector/`) | MIT |
-| BLE protocol (`docs/ble-protocol.md`) | MIT, free to use in any app |
-
-The Jimkhana mobile app (video triggered by sensor events, statistics, tracks, leaderboards) is commercial and is not part of this repository. The protocol is open, so anyone can write their own app.
-
 ## Hardware
 
 Build it from what you have: the board and the sensor are chosen when the firmware is built. Wiring diagram: [docs/wiring.svg](docs/wiring.svg), pinout and sensors: [docs/sensors.md](docs/sensors.md), parts list for the budget version: [docs/bom.md](docs/bom.md).
 
-- **Controller:** ESP32-C3 SuperMini (BLE 5, no display, the main board) or LilyGO T-Display S3 (the display is not used)
+- **Controller:** ESP32-C3 SuperMini (BLE 5, no display, the main board)
 - **Sensor, one of:**
   - retroreflective IR beam with a reflector, NPN output (Chux G18-3B2NC, E3F-R2N1 and similar; NO and NC sensors use different builds). The budget version, recommended
   - Benewake TF-Luna or TFmini Plus lidar (UART)
@@ -31,11 +19,11 @@ Build it from what you have: the board and the sensor are chosen when the firmwa
 
 ## Build options
 
-The firmware is the same, the hardware is whatever you have. Below are three levels, from "built from the junk drawer" to "precise and long range". The parts list with links is in [docs/bom.md](docs/bom.md). The enclosure is 3D printed ([hardware/](hardware/)); wires and prototyping boards are not counted.
+You can use different sensors which provides different accuracy
 
-Common to all levels: ESP32-C3 SuperMini, two WS2812B 4×4 matrices connected directly to the board, a button, power from a power bank over USB-C.
+Common to all builds: ESP32-C3 SuperMini, two WS2812B 4×4 matrices, a button, power from a power bank over USB-C.
 
-### Economy: ultrasonic
+### Starter: ultrasonic
 
 | | |
 |---|---|
@@ -49,7 +37,7 @@ Common to all levels: ESP32-C3 SuperMini, two WS2812B 4×4 matrices connected di
 
 **Cons:** low accuracy (one reading every 40 ms, wide cone); picks up legs, cones and spectators near the gate. ECHO needs a 1 kΩ / 2 kΩ divider. Good enough for practice, not for competitions.
 
-### Standard: IR beam with a reflector (recommended)
+### Amateur: IR beam with a reflector (recommended)
 
 | | |
 |---|---|
@@ -81,12 +69,6 @@ Board: ESP32-C3 SuperMini or LilyGO T-Display S3 (`tdisplay-tfluna` / `tdisplay-
 
 **Cons:** less accurate than the IR beam. `TRIGGER_CM` must be set so that the far side of the gate is beyond it. The TF-Luna has no housing and no protection from water or dust: a printed enclosure needs a window for it, and its range drops sharply in sunlight. The TFmini Plus is protected but expensive. The T-Display S3 is much more expensive than the C3, and the firmware does not use its display yet.
 
-### Other options
-
-| Sensor | Environment | Accuracy | Range | Comment |
-|---|---|---|---|---|
-| VL53L1X ToF distance sensor (I2C) | `c3-vl53l1x` | ~33 ms | up to 4 m indoors, 1–2 m outdoors in the sun | Cheap and compact, but sunlight interferes a lot |
-| E18-D80NK IR sensor (NPN NO, 5 V) | `c3-beam` | ~2 ms | 3–80 cm | No reflector, but the range is too short for most vehicles and sunlight interferes |
 
 ## How it works
 
@@ -124,13 +106,9 @@ pio device monitor
 
 ## Status
 
-Early stage: a project skeleton. Contributions are welcome through issues and pull requests.
-
-## How firmware is published
-
-GitHub Actions ([`.github/workflows/firmware.yml`](.github/workflows/firmware.yml)) builds every environment in `platformio.ini` on each push to `develop` and `main`; the files can be downloaded from the run page under Artifacts. A push to `main` updates the installer at https://install.jimkhana.com on GitHub Pages, and a `v*` tag (for example `v0.1.0`) also creates a release with the files. The page is built by `tools/make_site.py`: the installer [`web/index.html`](web/index.html) plus the firmware manifests in `firmware/`.
+Early stage. Tested indoor only.
 
 
 ## License
 
-[MIT](LICENSE), except for the timer enclosure in `hardware/enclosure-slim/`, which is under [CC BY-SA 4.0](hardware/LICENSE). Jimkhana is the name of this project; it is not affiliated with the owners of the GYMKHANA trademarks.
+[MIT](LICENSE). Jimkhana is the name of this project; it is not affiliated with the owners of the GYMKHANA trademarks.
