@@ -90,7 +90,7 @@
   <ol>
     <li>Connect the board to the computer with a USB-C cable. A charge-only cable will not work.</li>
     <li>Press “Connect and flash” and choose the board's port in the browser window (usually “USB JTAG/serial debug unit” or “USB Serial”).</li>
-    <li>Agree to erase the memory when flashing for the first time, and wait for 100%.</li>
+    <li>Agree to erase the memory when flashing for the first time, and wait for 100%. When updating, do not erase: the timer will keep its paired phone.</li>
     <li>Press <b>RESET</b> on the board (or reconnect the cable): the timer starts and both matrices blink blue while it waits for a phone.</li>
   </ol>
 
@@ -98,6 +98,7 @@
   <ul>
     <li><b>The port is not in the list.</b> Hold <b>BOOT</b> on the board, connect USB, release BOOT and try again. The ESP32-C3 SuperMini needs no driver.</li>
     <li><b>Flashing was interrupted.</b> Try again while holding BOOT, as above, and use another cable or a port without a USB hub.</li>
+    <li><b>The phone disconnects about every 30 seconds after flashing.</b> The memory was erased, but the phone still remembers the old pairing. Delete “Jimkhana-XXXX” in the phone's Bluetooth settings and connect from the app again.</li>
     <li><b>See what the timer reports.</b> Connect with the button above and choose “Logs &amp; Console”: it shows the events <code>READY</code>, <code>START</code>, <code>FINISH</code>.</li>
   </ul>
 
