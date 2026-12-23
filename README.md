@@ -4,7 +4,11 @@
 
 ## Hardware
 
-- **Board:** ESP32-C3 SuperMini
+You can use different sensors which provide different accuracy.
+
+Common to all builds: ESP32-C3 SuperMini, two WS2812B 4×4 matrices, a button, power from a power bank over USB-C.
+
+- **Controller:** ESP32-C3 SuperMini (BLE 5, no display, the main board)
 - **Sensor, one of:**
 
   | Sensor | Accuracy | Range | Build | Notes |
