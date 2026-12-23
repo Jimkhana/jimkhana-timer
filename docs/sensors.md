@@ -54,7 +54,7 @@ Power comes from a power bank through the board's USB-C port. The board's 5V pin
 
 ### WS2812B matrices
 
-Two 4×4 matrices, each DIN directly on its own GPIO (diagram: [wiring.svg](wiring.svg)). 3.3 V is borderline for the WS2812B: if the colours glitch, shorten the DIN wire or add a 74AHCT125 level shifter with a 330 Ω resistor in the data line and a 470–1000 µF capacitor on the matrix power supply. Details in [bom.md](bom.md).
+Two 4×4 matrices, each DIN directly on its own GPIO (diagram: [wiring.svg](wiring.svg)). 3.3 V is borderline for the WS2812B: if the colours glitch, shorten the DIN wire or lower the brightness. Details in [bom.md](bom.md).
 
 The firmware limits brightness itself: only one colour is lit at a time (yellow is mixed at reduced brightness), and the brightness is chosen so that both matrices together draw no more than `LED_CURRENT_BUDGET_MA` (370 mA by default, about 0.5 A for the whole timer). For 3×3 matrices set `LED_MATRIX_PIXELS 9`. If the running red column comes out horizontal or broken, set `LED_MATRIX_ROTATED 1` or `LED_MATRIX_SERPENTINE 1`.
 

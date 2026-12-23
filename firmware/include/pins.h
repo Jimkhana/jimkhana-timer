@@ -8,8 +8,8 @@
 // ESP32-C3 SuperMini (main target). Every sensor has its own pins, so the
 // beam input, UART and I2C can all be wired at once. Still free: GPIO3.
 // Avoid GPIO2/8/9 (strapping; 8 = onboard LED, 9 = BOOT) and 18/19 (USB).
-constexpr int PIN_LED_FRONT = 0;  // WS2812B DIN, front matrix (direct; add 74AHCT125 if colours glitch)
-constexpr int PIN_LED_REAR  = 1;  // WS2812B DIN, rear matrix (direct; add 74AHCT125 if colours glitch)
+constexpr int PIN_LED_FRONT = 0;  // WS2812B DIN, front matrix (direct)
+constexpr int PIN_LED_REAR  = 1;  // WS2812B DIN, rear matrix (direct)
 constexpr int PIN_BUTTON    = 4;  // BLE reset button to GND
 
 constexpr int PIN_BEAM_OUT = 5;   // NPN output, internal pull-up

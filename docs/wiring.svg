@@ -202,8 +202,7 @@
 <text x="32" y="803" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal"></text>
 <text x="32" y="822" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">If the matrices flicker or show</text>
 <text x="32" y="841" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">wrong colours: shorten the DIN wire,</text>
-<text x="32" y="860" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">lower the brightness; if that does</text>
-<text x="32" y="879" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">not help, add a 74AHCT125.</text>
+<text x="32" y="860" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">lower the brightness.</text>
 <polyline points="300,905 330,905" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
 <text x="338" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+5 V</text>
 <polyline points="408.0,905 438.0,905" fill="none" stroke="#f77f00" stroke-width="3" stroke-linejoin="round"/>
