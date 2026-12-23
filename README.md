@@ -17,7 +17,7 @@
 - **Power:** power bank over USB-C, ~0.5 A
 - **Enclosure:** 3D printed, models are coming to Thingiverse
 
-Docs: [parts](docs/bom.md), [wiring](docs/wiring.svg), [pinout and sensors](docs/sensors.md), [user manual](docs/manual.md), [BLE protocol](docs/ble-protocol.md).
+Docs: [parts](docs/bom.md), wiring for the [IR beam](docs/wiring.svg) and [ultrasonic](docs/wiring-ultrasonic.svg), [pinout and sensors](docs/sensors.md), [user manual](docs/manual.md), [BLE protocol](docs/ble-protocol.md).
 
 ## How it works
 

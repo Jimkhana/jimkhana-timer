@@ -1,6 +1,6 @@
 # Pinout and sensors
 
-Board: ESP32-C3 SuperMini. Diagram: [wiring.svg](wiring.svg). Pins are in [`pins.h`](../firmware/include/pins.h), settings in [`config.h`](../firmware/include/config.h).
+Board: ESP32-C3 SuperMini. Pins are in [`pins.h`](../firmware/include/pins.h), settings in [`config.h`](../firmware/include/config.h).
 
 | Purpose | GPIO |
 |---|---|
@@ -28,11 +28,15 @@ The output is an open collector with the internal pull-up to 3.3 V, so 12 V neve
 
 If the timer triggers when the vehicle leaves the gate rather than when it enters, flash the other build.
 
+![IR beam wiring](wiring.svg)
+
 ## Ultrasonic (HC-SR04, JSN-SR04T)
 
 Build: `c3-hcsr04`. VCC to 5 V, GND, TRIG to GPIO10, ECHO to GPIO5 through a 1 kΩ / 2 kΩ divider: ECHO is 5 V, the ESP32 takes 3.3 V. The 3.3 V HC-SR04P needs no divider.
 
 It triggers when something is closer than `TRIGGER_CM` (2 m). Keep the far side of the gate beyond that.
+
+![Ultrasonic wiring](wiring-ultrasonic.svg)
 
 ## Matrices
 

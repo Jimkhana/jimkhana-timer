@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="930" viewBox="0 0 1240 930" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <rect width="1240" height="930" fill="#fff"/>
-<text x="20" y="34" font-size="20" fill="#222" text-anchor="start" font-weight="bold">Jimkhana: wiring diagram (ESP32-C3 SuperMini, E3F, 2× WS2812B 4×4), simplified</text>
-<text x="20" y="56" font-size="13" fill="#555" text-anchor="start" font-weight="normal">Powered by a 5 V power bank through the board's USB-C. Each label (+5V, +3V3, +12V, GND) is the same net wherever it appears.</text>
+<text x="20" y="34" font-size="20" fill="#222" text-anchor="start" font-weight="bold">Jimkhana: wiring diagram (ESP32-C3 SuperMini, IR beam, 2× WS2812B 4×4), simplified</text>
+<text x="20" y="56" font-size="13" fill="#555" text-anchor="start" font-weight="normal">Powered by a 5 V power bank through the board's USB-C. Each label (+5V, GND) is the same net wherever it appears.</text>
 <rect x="30" y="80" width="150" height="56" rx="8" fill="#eee" stroke="#555" stroke-width="2"/>
 <text x="105" y="104" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Power bank</text>
 <text x="105" y="123" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">5 V, ≥1 A</text>
@@ -50,9 +50,6 @@
 <polyline points="330,300 300,300" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="266" y="289" width="34" height="22" rx="4" fill="#222"/>
 <text x="283.0" y="305" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
-<polyline points="330,330 300,330" fill="none" stroke="#f77f00" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="258" y="319" width="42" height="22" rx="4" fill="#f77f00"/>
-<text x="279.0" y="335" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">+3V3</text>
 <circle cx="85" cy="440" r="36" fill="#555" stroke="#222" stroke-width="2"/>
 <circle cx="85" cy="440" r="26" fill="#888" stroke="#333" stroke-width="1.5"/>
 <circle cx="85" cy="440" r="16" fill="none" stroke="#4dabf7" stroke-width="4"/>
@@ -76,7 +73,7 @@
 <text x="120" y="512" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">12 mm button (BLE reset)</text>
 <text x="120" y="530" font-size="11" fill="#555" text-anchor="middle" font-weight="normal">NO → GPIO4, C → GND</text>
 <text x="120" y="545" font-size="11" fill="#555" text-anchor="middle" font-weight="normal">backlight: LED+ → 5V, LED− → GND</text>
-<text x="322" y="394" font-size="11" fill="#999" text-anchor="end" font-weight="normal">do not connect</text>
+<text x="322" y="394" font-size="11" fill="#999" text-anchor="end" font-weight="normal">free</text>
 <text x="322" y="424" font-size="11" fill="#999" text-anchor="end" font-weight="normal">do not connect</text>
 <polyline points="510,300 530,300" fill="none" stroke="#999" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="535" y="304" font-size="11" fill="#999" text-anchor="start" font-weight="normal">free</text>
@@ -206,7 +203,7 @@
 <polyline points="300,905 330,905" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
 <text x="338" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+5 V</text>
 <polyline points="408.0,905 438.0,905" fill="none" stroke="#f77f00" stroke-width="3" stroke-linejoin="round"/>
-<text x="446.0" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+12 V / +3V3</text>
+<text x="446.0" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+12 V</text>
 <polyline points="576.0,905 606.0,905" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <text x="614.0" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">GND</text>
 <polyline points="676.5,905 706.5,905" fill="none" stroke="#1d6fd8" stroke-width="3" stroke-linejoin="round"/>

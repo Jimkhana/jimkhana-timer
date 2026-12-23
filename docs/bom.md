@@ -1,6 +1,6 @@
 # Parts
 
-You also need a power bank (1 A or more), a USB-C cable, wires and a 3D printed enclosure. Wiring: [wiring.svg](wiring.svg), pinout: [sensors.md](sensors.md).
+You also need a power bank (1 A or more), a USB-C cable, wires and a 3D printed enclosure. Wiring and pinout: [sensors.md](sensors.md).
 
 ## AliExpress
 
