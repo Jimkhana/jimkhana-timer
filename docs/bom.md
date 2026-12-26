@@ -2,34 +2,18 @@
 
 You also need a power bank (1 A or more), a USB-C cable, wires and 3D printed parts: [timer](https://www.thingiverse.com/thing:7460084) and, for the IR beam, [reflector mount](https://www.thingiverse.com/thing:7460086). Wiring and pinout: [sensors.md](sensors.md).
 
-## AliExpress
+| Part | Qty | Note |
+|---|---|---|
+| ESP32-C3 SuperMini | 1 | |
+| WS2812B 4×4 matrix | 2 | |
+| 8 mm button, momentary | 1 | With a 5 V backlight |
+| IR sensor: E3F-R2N1 or Chux G18-3B2NC | 1 | E3F: 2 m, NPN, NO, flash `c3-beam`. Chux: NC, flash `c3-beam-nc` |
+| Reflector TD-08 | 1 | Skip if the sensor comes with one |
+| MT3608 boost converter | 1 | Set 12 V before connecting the sensor |
 
-Listings as of 2026-12-01.
+Gate wider than 2 m: E3Z-B61, up to 4 m, instead of the E3F.
 
-| Part | Qty | Listing | Note |
-|---|---|---|---|
-| ESP32-C3 SuperMini | 1 | [1005007446721319](https://pl.aliexpress.com/item/1005007446721319.html) | |
-| WS2812B 4×4 matrix | 2 | [1005010214317679](https://pl.aliexpress.com/item/1005010214317679.html) | |
-| 8 mm button, momentary | 1 | | Take the 5 V backlight |
-| E3F-R2N1 IR sensor | 1 | [1005005921403973](https://pl.aliexpress.com/item/1005005921403973.html) | Choose **2M, NPN, NO** |
-| Reflector TD-08 | 1 | [1005008926248053](https://pl.aliexpress.com/item/1005008926248053.html) | Skip if the sensor comes with one |
-| MT3608 boost converter | 1 | [1005012720718207](https://pl.aliexpress.com/item/1005012720718207.html) | Set 12 V before connecting the sensor |
-
-Gate wider than 2 m: [E3Z-B61](https://pl.aliexpress.com/item/1005005490261253.html), up to 4 m, instead of the E3F.
-
-Ultrasonic version: HC-SR04 or JSN-SR04T plus 1 kΩ and 2 kΩ resistors instead of the E3F, reflector and MT3608.
-
-## Allegro (Poland)
-
-Listings as of 2026-12-02.
-
-| Part | Qty | Listing | Note |
-|---|---|---|---|
-| ESP32-C3 SuperMini | 1 | [19093214862](https://allegro.pl/oferta/19093214862) | |
-| WS2812B 4×4 matrix | 2 | [18910729183](https://allegro.pl/oferta/18910729183) | |
-| 8 mm button, momentary | 1 | | Take the 5 V backlight |
-| Chux G18-3B2NC IR sensor | 1 | [15609275016](https://allegro.pl/oferta/15609275016) | Reflector included. NC: flash `c3-beam-nc` |
-| MT3608 boost converter | 1 | [17224009179](https://allegro.pl/oferta/17224009179) | Set 12 V before connecting the sensor |
+Ultrasonic version: HC-SR04 or JSN-SR04T plus 1 kΩ and 2 kΩ resistors instead of the IR sensor, reflector and MT3608.
 
 ## Notes
 
