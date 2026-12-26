@@ -8,12 +8,11 @@ You also need a power bank (1 A or more), a USB-C cable, wires and 3D printed pa
 | WS2812B 4×4 matrix | 2 | |
 | 8 mm button, momentary | 1 | With a 5 V backlight |
 | IR sensor: E3F-R2N1 or Chux G18-3B2NC | 1 | E3F: 2 m, NPN, NO, flash `c3-beam`. Chux: NC, flash `c3-beam-nc` |
-| Reflector TD-08 | 1 | Skip if the sensor comes with one |
-| MT3608 boost converter | 1 | Set 12 V before connecting the sensor |
+| Reflector TD-08 | 1 | IR beam only. Skip if the sensor comes with one |
+| MT3608 boost converter | 1 | IR beam only. Set 12 V before connecting the sensor |
+| Ultrasonic sensor HC-SR04P | 1 | Instead of the IR sensor, reflector and MT3608. Exactly the P version, 3.3 V. Flash `c3-hcsr04` |
 
 Gate wider than 2 m: E3Z-B61, up to 4 m, instead of the E3F.
-
-Ultrasonic version: HC-SR04 or JSN-SR04T plus 1 kΩ and 2 kΩ resistors instead of the IR sensor, reflector and MT3608.
 
 ## Notes
 

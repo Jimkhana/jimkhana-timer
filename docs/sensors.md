@@ -8,11 +8,11 @@ Board: ESP32-C3 SuperMini. Pins are in [`pins.h`](../firmware/include/pins.h), s
 | Rear WS2812B matrix (DIN) | 1 |
 | Button (to GND) | 4 |
 | IR beam, NPN output (black wire) | 5 |
-| HC-SR04 ECHO (**through a divider**) | 5 |
-| HC-SR04 TRIG | 10 |
+| HC-SR04P ECHO | 5 |
+| HC-SR04P TRIG | 10 |
 | Free | 3, 6, 7, 20, 21 |
 
-Do not use GPIO2, 8, 9 (strapping) and 18, 19 (USB). The 5V pin feeds the matrices, the MT3608 and the ultrasonic sensor.
+Do not use GPIO2, 8, 9 (strapping) and 18, 19 (USB). The 5V pin feeds the matrices and the MT3608, the 3V3 pin feeds the ultrasonic sensor.
 
 ## IR beam
 
@@ -30,9 +30,9 @@ If the timer triggers when the vehicle leaves the gate rather than when it enter
 
 ![IR beam wiring](wiring.svg)
 
-## Ultrasonic (HC-SR04, JSN-SR04T)
+## Ultrasonic (HC-SR04P)
 
-Build: `c3-hcsr04`. VCC to 5 V, GND, TRIG to GPIO10, ECHO to GPIO5 through a 1 kΩ / 2 kΩ divider: ECHO is 5 V, the ESP32 takes 3.3 V. The 3.3 V HC-SR04P needs no divider.
+Build: `c3-hcsr04`. VCC to **3V3** (not 5V), GND to GND, TRIG to GPIO10, ECHO to GPIO5.
 
 It triggers when something is closer than `TRIGGER_CM` (2 m). Keep the far side of the gate beyond that.
 

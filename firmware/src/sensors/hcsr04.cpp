@@ -1,4 +1,4 @@
-// HC-SR04 / JSN-SR04T ultrasonic rangefinder, non-blocking.
+// HC-SR04P ultrasonic rangefinder, non-blocking.
 // A ping goes out every HCSR04_PERIOD_US; the echo pulse is timed by a GPIO
 // interrupt, so loop() never waits on pulseIn(). Wide cone and ~25 pings/s:
 // the least precise option, fine for training.
@@ -25,7 +25,7 @@ void IRAM_ATTR onEcho() {
 
 class HcSr04Sensor : public GateSensor {
  public:
-  const char *name() const override { return "HC-SR04 (ultrasonic)"; }
+  const char *name() const override { return "HC-SR04P (ultrasonic)"; }
 
   bool begin() override {
     pinMode(PIN_US_TRIG, OUTPUT);

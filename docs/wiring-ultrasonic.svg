@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="930" viewBox="0 0 1240 930" font-family="Arial, Helvetica, sans-serif">
 <rect width="1240" height="930" fill="#fff"/>
-<text x="20" y="34" font-size="20" fill="#222" text-anchor="start" font-weight="bold">Jimkhana: wiring diagram (ESP32-C3 SuperMini, HC-SR04 / JSN-SR04T, 2× WS2812B 4×4), simplified</text>
-<text x="20" y="56" font-size="13" fill="#555" text-anchor="start" font-weight="normal">Powered by a 5 V power bank through the board's USB-C. Each label (+5V, GND) is the same net wherever it appears.</text>
+<text x="20" y="34" font-size="20" fill="#222" text-anchor="start" font-weight="bold">Jimkhana: wiring diagram (ESP32-C3 SuperMini, HC-SR04P, 2× WS2812B 4×4), simplified</text>
+<text x="20" y="56" font-size="13" fill="#555" text-anchor="start" font-weight="normal">Powered by a 5 V power bank through the board's USB-C. Each label (+5V, +3.3V, GND) is the same net wherever it appears.</text>
 <rect x="30" y="80" width="150" height="56" rx="8" fill="#eee" stroke="#555" stroke-width="2"/>
 <text x="105" y="104" font-size="14" fill="#222" text-anchor="middle" font-weight="bold">Power bank</text>
 <text x="105" y="123" font-size="12" fill="#555" text-anchor="middle" font-weight="normal">5 V, ≥1 A</text>
@@ -50,6 +50,9 @@
 <polyline points="330,300 300,300" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="266" y="289" width="34" height="22" rx="4" fill="#222"/>
 <text x="283.0" y="305" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
+<polyline points="330,330 300,330" fill="none" stroke="#f57c00" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="256" y="319" width="44" height="22" rx="4" fill="#f57c00"/>
+<text x="278" y="335" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">+3.3V</text>
 <circle cx="85" cy="440" r="36" fill="#555" stroke="#222" stroke-width="2"/>
 <circle cx="85" cy="440" r="26" fill="#888" stroke="#333" stroke-width="1.5"/>
 <circle cx="85" cy="440" r="16" fill="none" stroke="#4dabf7" stroke-width="4"/>
@@ -90,7 +93,7 @@
 <rect x="930" y="90" width="170" height="130" rx="6" fill="#0b3d91" stroke="#06275c" stroke-width="2"/>
 <circle cx="975" cy="150" r="22" fill="#ccc" stroke="#666" stroke-width="2"/><circle cx="975" cy="150" r="13" fill="#777"/>
 <circle cx="1055" cy="150" r="22" fill="#ccc" stroke="#666" stroke-width="2"/><circle cx="1055" cy="150" r="13" fill="#777"/>
-<text x="1015" y="113" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">HC-SR04 / JSN-SR04T</text>
+<text x="1015" y="113" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">HC-SR04P</text>
 <text x="960" y="210" font-size="10" fill="#fff" text-anchor="middle" font-weight="normal">GND</text>
 <circle cx="960" cy="220" r="4" fill="#d4af37"/>
 <text x="995" y="210" font-size="10" fill="#fff" text-anchor="middle" font-weight="normal">ECHO</text>
@@ -108,27 +111,11 @@
 <polyline points="946,240 974,240" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="951,244 969,244" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
 <polyline points="956,248 964,248" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="1065,220 1065,240" fill="none" stroke="#d62828" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="1048" y="240" width="34" height="22" rx="4" fill="#d62828"/>
-<text x="1065" y="256" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">+5V</text>
-<polyline points="995,220 995,270 860,270" fill="none" stroke="#1d6fd8" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="800,270 510,270" fill="none" stroke="#1d6fd8" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="800" y="260" width="60" height="20" fill="#f3e3c3" stroke="#8b5a2b" stroke-width="2"/>
-<text x="830" y="274" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">1 kΩ</text>
-<circle cx="740" cy="270" r="4.5" fill="#1d6fd8"/>
-<polyline points="740,270 740,292" fill="none" stroke="#1d6fd8" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="730" y="292" width="20" height="48" fill="#f3e3c3" stroke="#8b5a2b" stroke-width="2"/>
-<text x="758" y="320" font-size="11" fill="#222" text-anchor="start" font-weight="bold">2 kΩ</text>
-<polyline points="740,340 740,352" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
-<polyline points="740,350 740,360" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="726,360 754,360" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="731,364 749,364" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="736,368 744,368" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1065,220 1065,240" fill="none" stroke="#f57c00" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1043" y="240" width="44" height="22" rx="4" fill="#f57c00"/>
+<text x="1065" y="256" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">+3.3V</text>
+<polyline points="995,220 995,270 510,270" fill="none" stroke="#1d6fd8" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="640" y="262" font-size="12" fill="#1d6fd8" text-anchor="middle" font-weight="bold">ECHO → GPIO5</text>
-<text x="925" y="262" font-size="11" fill="#d62828" text-anchor="middle" font-weight="bold">5 V</text>
-<text x="725" y="288" font-size="11" fill="#2a9d3f" text-anchor="end" font-weight="bold">3.3 V</text>
-<text x="800" y="314" font-size="11" fill="#555" text-anchor="start" font-weight="normal">divider is mandatory: ECHO is 5 V,</text>
-<text x="800" y="329" font-size="11" fill="#555" text-anchor="start" font-weight="normal">the ESP32 input takes 3.3 V</text>
 <polyline points="1030,220 1030,420 510,420" fill="none" stroke="#1d6fd8" stroke-width="2.5" stroke-linejoin="round"/>
 <text x="640" y="412" font-size="12" fill="#1d6fd8" text-anchor="middle" font-weight="bold">GPIO10 → TRIG</text>
 <polyline points="330,480 300,480 300,590 930,590" fill="none" stroke="#2a9d3f" stroke-width="2.5" stroke-linejoin="round"/>
@@ -198,21 +185,22 @@
 <polyline points="1091,822 1099,822" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
 <rect x="20" y="565" width="245" height="330" rx="8" fill="#fff8e1" stroke="#e0b84f"/>
 <text x="32" y="589" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Assembly steps</text>
-<text x="32" y="613" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">1. ECHO: 1 kΩ in series, 2 kΩ</text>
-<text x="32" y="632" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   from GPIO5 to GND.</text>
-<text x="32" y="651" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">2. Sensor: VCC +5V, GND to GND,</text>
-<text x="32" y="670" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   TRIG to GPIO10.</text>
-<text x="32" y="689" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">3. Matrices: 5V and GND from board,</text>
-<text x="32" y="708" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   DIN front → GPIO0, rear → GPIO1.</text>
-<text x="32" y="727" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">4. Button: GPIO4 ↔ GND.</text>
-<text x="32" y="746" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">5. Connect all GNDs together.</text>
-<text x="32" y="765" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">6. Flash the c3-hcsr04 build.</text>
+<text x="32" y="613" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">1. Sensor: VCC to 3V3 (not 5V),</text>
+<text x="32" y="632" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   GND to GND, ECHO to GPIO5,</text>
+<text x="32" y="651" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   TRIG to GPIO10.</text>
+<text x="32" y="670" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">2. Matrices: 5V and GND from board,</text>
+<text x="32" y="689" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">   DIN front → GPIO0, rear → GPIO1.</text>
+<text x="32" y="708" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">3. Button: GPIO4 ↔ GND.</text>
+<text x="32" y="727" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">4. Connect all GNDs together.</text>
+<text x="32" y="746" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">5. Flash the c3-hcsr04 build.</text>
 <text x="32" y="803" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal"></text>
 <text x="32" y="822" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">If the matrices flicker or show</text>
 <text x="32" y="841" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">wrong colours: shorten the DIN wire,</text>
 <text x="32" y="860" font-size="11.5" fill="#333" text-anchor="start" font-weight="normal">lower the brightness.</text>
 <polyline points="300,905 330,905" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round"/>
 <text x="338" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+5 V</text>
+<polyline points="408,905 438,905" fill="none" stroke="#f57c00" stroke-width="3" stroke-linejoin="round"/>
+<text x="446" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">+3.3 V</text>
 <polyline points="576.0,905 606.0,905" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
 <text x="614.0" y="909" font-size="12" fill="#222" text-anchor="start" font-weight="normal">GND</text>
 <polyline points="676.5,905 706.5,905" fill="none" stroke="#1d6fd8" stroke-width="3" stroke-linejoin="round"/>

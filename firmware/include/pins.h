@@ -8,4 +8,4 @@ constexpr int PIN_BUTTON    = 4;  // to GND, internal pull-up
 
 constexpr int PIN_BEAM_OUT = 5;   // NPN output, internal pull-up
 constexpr int PIN_US_TRIG  = 10;
-constexpr int PIN_US_ECHO  = 5;   // 5 V on HC-SR04: 1k/2k divider!
+constexpr int PIN_US_ECHO  = 5;   // HC-SR04P powered from 3V3

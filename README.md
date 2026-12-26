@@ -14,7 +14,7 @@ Common to all builds: ESP32-C3 SuperMini, two WS2812B 4×4 matrices, a button, p
   | Sensor | Accuracy | Range | Build | Notes |
   |---|---|---|---|---|
   | **IR beam + reflector** (recommended): E3F-R2N1, Chux G18-3B2NC | ~1 ms | 2 m (E3Z-B61: 4 m) | `c3-beam` (NO), `c3-beam-nc` (NC) | Sunlight is fine. Needs a reflector opposite and 12 V (MT3608) |
-  | **Ultrasonic**: HC-SR04, JSN-SR04T | ~40 ms | 2–4 m | `c3-hcsr04` | Cheapest, no reflector, 5 V. Wide cone: catches legs and cones. ECHO needs a divider. For practice only |
+  | **Ultrasonic**: HC-SR04P | ~40 ms | 2–4 m | `c3-hcsr04` | Cheapest, no reflector, 3.3 V. Wide cone: catches legs and cones. For practice only |
 
 - **Indication:** two WS2812B 4×4 matrices, front and rear
 - **Button:** short press aborts the run, 3 s hold resets BLE

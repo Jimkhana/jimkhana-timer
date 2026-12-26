@@ -97,7 +97,7 @@
 #define TRIGGER_CM 200
 #endif
 
-// HC-SR04: one ping every HCSR04_PERIOD_US, echo longer than
+// HC-SR04P: one ping every HCSR04_PERIOD_US, echo longer than
 // HCSR04_TIMEOUT_US (~4.3 m) counts as "nothing there".
 #ifndef HCSR04_PERIOD_US
 #define HCSR04_PERIOD_US 40000
