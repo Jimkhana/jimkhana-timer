@@ -1,6 +1,6 @@
 # Parts
 
-You also need a power bank (1 A or more), a USB-C cable, wires and a 3D printed enclosure. Wiring and pinout: [sensors.md](sensors.md).
+You also need a power bank (1 A or more), a USB-C cable, wires and 3D printed parts: [timer](https://www.thingiverse.com/thing:7460084) and, for the IR beam, [reflector mount](https://www.thingiverse.com/thing:7460086). Wiring and pinout: [sensors.md](sensors.md).
 
 ## AliExpress
 

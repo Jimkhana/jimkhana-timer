@@ -19,7 +19,7 @@ Common to all builds: ESP32-C3 SuperMini, two WS2812B 4×4 matrices, a button, p
 - **Indication:** two WS2812B 4×4 matrices, front and rear
 - **Button:** short press aborts the run, 3 s hold resets BLE
 - **Power:** power bank over USB-C, ~0.5 A
-- **Enclosure:** 3D printed, models are coming to Thingiverse
+- **Enclosure:** 3D printed, models on Thingiverse: [timer](https://www.thingiverse.com/thing:7460084), [reflector mount](https://www.thingiverse.com/thing:7460086)
 
 Docs: [parts](docs/bom.md), wiring for the [IR beam](docs/wiring.svg) and [ultrasonic](docs/wiring-ultrasonic.svg), [pinout and sensors](docs/sensors.md), [user manual](docs/manual.md), [BLE protocol](docs/ble-protocol.md).
 

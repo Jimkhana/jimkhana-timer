@@ -7,6 +7,7 @@ The timer stands at the start/finish line. The sensor sends an infrared beam acr
 - **Two 4×4 matrices.** The front one faces the competitor before the start, the rear one faces back. Until a phone is connected, both blink blue. After that they show the state of the run.
 - **A button with a blue backlight.** The backlight is on while there is power.
 - **The sensor** with its cable, and **the reflector** (a red rectangle).
+- **3D printed parts**, models on Thingiverse: [timer](https://www.thingiverse.com/thing:7460084), [reflector mount](https://www.thingiverse.com/thing:7460086).
 - **The USB-C port** on the board: power from a power bank, and flashing.
 
 ## Turning it on
