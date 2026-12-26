@@ -86,6 +86,11 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then v="${GITHUB_REF_NAME}"
           else v="${GITHUB_REF_NAME//\//-}-$(git rev-parse --short HEAD)"; fi
           echo "v=$v" >> "$GITHUB_OUTPUT"
+      - name: Tag matches JK_FIRMWARE_VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          grep -qF "#define JK_FIRMWARE_VERSION \"${GITHUB_REF_NAME#v}\"" firmware/include/config.h \
+            || { echo "::error::Set JK_FIRMWARE_VERSION in firmware/include/config.h to ${GITHUB_REF_NAME#v}"; exit 1; }
       - run: python3 tools/make_site.py bins site "${{ steps.ver.outputs.v }}"
       # One download with every image, for flashing without the installer.
       - uses: actions/upload-artifact@v4

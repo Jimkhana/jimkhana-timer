@@ -107,6 +107,18 @@
 #endif
 
 // ---------------------------------------------------------------------------
+// Versions reported to the app over BLE (Info characteristic).
+
+// "PROTOCOL <n>". Raise it only when an app that knows the previous protocol
+// would misbehave with this firmware. New events, commands and Info lines that
+// an old app can ignore do not count. See docs/ble-protocol.md.
+#define JK_PROTOCOL_VERSION 1
+
+// "FIRMWARE <x.y.z>". Raise it for every release: tag v<x.y.z> must match (CI
+// checks it).
+#define JK_FIRMWARE_VERSION "0.1.0"
+
+// ---------------------------------------------------------------------------
 // Sensor model reported to the app over BLE (Info characteristic,
 // "SENSOR <model>"). The app stores each run as "Jimkhana-<model>", so keep
 // these stable: no spaces, change only together with docs/ble-protocol.md.

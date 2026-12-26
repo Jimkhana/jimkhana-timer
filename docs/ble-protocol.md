@@ -67,16 +67,34 @@ ignored for 3 s after `START` (`ARM_DELAY_MS`) and for 2 s after the finish
 
 ## Timer information (Info)
 
-UTF-8 text, lines separated by a line break; currently there is one:
+UTF-8 text, lines separated by a line break, in any order:
 
 | Line | Meaning |
 |---|---|
 | `SENSOR <model>` | what the timer measures with: `IRBeam-NO`, `IRBeam-NC`, `HCSR04` (`JK_SENSOR_MODEL` in `firmware/include/config.h`) |
+| `PROTOCOL <n>` | protocol version, an integer (`JK_PROTOCOL_VERSION`), currently `1` |
+| `FIRMWARE <x.y.z>` | firmware version (`JK_FIRMWARE_VERSION`), shown to the user only |
 
 The app reads Info after connecting and stores
 `sensor = "Jimkhana-<model>"` in every run (for a manual run without a timer:
 `Manual`). For firmware without this characteristic it is just `Jimkhana`. The
 app ignores lines it does not know.
+
+### Version check
+
+Right after connecting, before it trusts any event, the app compares `PROTOCOL`
+with the range it supports (`supportedProtocolMin`, `supportedProtocolMax` in
+`jimkhana_protocol.dart`, currently 0 to 1):
+
+| Timer protocol | The app |
+|---|---|
+| within the range | works, using the old protocol if the timer is older |
+| below the range | disconnects and asks to update the timer (https://install.jimkhana.com) |
+| above the range | disconnects and asks to update the app |
+| Info is there but could not be read | connects as usual, the version is unknown |
+
+Firmware without the `PROTOCOL` line, or without Info at all, counts as protocol
+0. Protocol 1 differs from it only by the `PROTOCOL` and `FIRMWARE` lines.
 
 ## Commands (Command)
 
@@ -100,4 +118,11 @@ A short press of the button on the timer does the same as `RESET`.
 1. A new event or command is described here first.
 2. The firmware and the app change together; the app must safely ignore strings
    it does not know.
-3. Update the main version in the shared documentation folder.
+3. If an app that knows only the previous protocol would misbehave with the new
+   firmware (a changed format or meaning, something removed), raise
+   `JK_PROTOCOL_VERSION`, and raise `supportedProtocolMax` in the app. Release
+   the app first. Additions that an old app can ignore do not raise it.
+4. The app drops an old protocol by raising `supportedProtocolMin`.
+5. Never change the service UUID, the Info UUID and the `PROTOCOL <n>` line:
+   the version check depends on them.
+6. Update the main version in the shared documentation folder.

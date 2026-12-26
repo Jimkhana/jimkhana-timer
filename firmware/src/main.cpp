@@ -14,6 +14,10 @@ static const char *EVENTS_UUID  = "6a1b0002-4a49-4d4b-8000-00805f9b34fb";
 static const char *COMMAND_UUID = "6a1b0003-4a49-4d4b-8000-00805f9b34fb";
 static const char *INFO_UUID    = "6a1b0004-4a49-4d4b-8000-00805f9b34fb";
 
+// Macro value as a string literal.
+#define JK_STR_(x) #x
+#define JK_STR(x) JK_STR_(x)
+
 // Retry interval while the sensor does not respond, ms.
 static const uint32_t SENSOR_RETRY_MS = 1000;
 // Leaving NoReflector needs the beam clear this long, so flicker while the
@@ -162,6 +166,7 @@ static void setupBle() {
   snprintf(name, sizeof(name), "Jimkhana-%02X%02X", mac[4], mac[5]);
   NimBLEDevice::init(name);
   Serial.printf("BLE name: %s\n", name);
+  Serial.printf("Firmware %s, protocol %d\n", JK_FIRMWARE_VERSION, JK_PROTOCOL_VERSION);
   NimBLEDevice::setSecurityAuth(true, false, true);  // bond, no MITM, SC
   NimBLEDevice::setSecurityIOCap(BLE_HS_IO_NO_INPUT_OUTPUT);
   bleServer = NimBLEDevice::createServer();
@@ -170,9 +175,12 @@ static void setupBle() {
   eventsChar = service->createCharacteristic(EVENTS_UUID, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::NOTIFY);
   NimBLECharacteristic *cmd = service->createCharacteristic(COMMAND_UUID, NIMBLE_PROPERTY::WRITE);
   cmd->setCallbacks(new CommandCallbacks());
-  // What this timer measures with: the app stores it with every run.
+  // What this timer measures with (the app stores it with every run) and which
+  // protocol it speaks (the app checks it right after connecting).
   NimBLECharacteristic *info = service->createCharacteristic(INFO_UUID, NIMBLE_PROPERTY::READ);
-  static const char infoValue[] = "SENSOR " JK_SENSOR_MODEL;
+  static const char infoValue[] = "SENSOR " JK_SENSOR_MODEL
+                                  "\nPROTOCOL " JK_STR(JK_PROTOCOL_VERSION)
+                                  "\nFIRMWARE " JK_FIRMWARE_VERSION;
   info->setValue(reinterpret_cast<const uint8_t *>(infoValue), sizeof(infoValue) - 1);  // without '\0'
   service->start();
   NimBLEAdvertising *adv = NimBLEDevice::getAdvertising();
