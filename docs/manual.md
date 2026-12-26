@@ -52,7 +52,7 @@ Do this once the phone is connected: before that the matrices only blink blue.
 
 
 1. Place the timer on one side of the gate and the reflector on the other, **no more than 2 m** apart.
-2. Set the sensor and the reflector at the same height, about 40–60 cm above the ground. At this height a vehicle reliably blocks the beam, rather than letting it pass between the wheel spokes or under the frame.
+2. Set the sensor and the reflector at the same height, about 40–60 cm above the ground. At this height a vehicle reliably blocks the beam, rather than letting it pass between the wheel spokes or under the frame. Both 3D printed parts take a standard 1/4" tripod screw. A printed one will do too, for example this [mini tripod](https://www.thingiverse.com/thing:3411516): it is short, so stand it on something to get the height.
 3. Turn the reflector with its **flat side towards the sensor**, perpendicular to the beam. It can be off by about 10 degrees, but no more.
 4. Watch the matrices:
    - **both red** right after power-on: the sensor has not seen the reflector since it was turned on, and crossings are not counted. Move the reflector up, down and sideways: as soon as the beam is back, the timer becomes ready by itself;
