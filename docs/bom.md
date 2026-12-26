@@ -18,5 +18,4 @@ Ultrasonic version: HC-SR04 or JSN-SR04T plus 1 kΩ and 2 kΩ resistors instead 
 ## Notes
 
 - The whole timer draws ~0.45 A, up to ~0.8 A at full brightness. Do not use white on the matrices.
-- Put a 470–1000 µF capacitor at the input of each matrix.
 - Keep the DIN wires short: 3.3 V logic is borderline for the WS2812B. If the colours glitch, shorten the wire or lower the brightness.
