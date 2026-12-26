@@ -70,7 +70,7 @@
 <text x="189.0" y="457" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">+5V</text>
 <rect x="172" y="466" width="34" height="22" rx="4" fill="#222"/>
 <text x="189.0" y="482" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">GND</text>
-<text x="120" y="512" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">12 mm button (BLE reset)</text>
+<text x="120" y="512" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">8 mm button (BLE reset)</text>
 <text x="120" y="530" font-size="11" fill="#555" text-anchor="middle" font-weight="normal">NO → GPIO4, C → GND</text>
 <text x="120" y="545" font-size="11" fill="#555" text-anchor="middle" font-weight="normal">backlight: LED+ → 5V, LED− → GND</text>
 <text x="322" y="394" font-size="11" fill="#999" text-anchor="end" font-weight="normal">free</text>
