@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <NimBLEDevice.h>
 #include <esp_system.h>
+#include <mbedtls/sha256.h>
 
 #include "config.h"
 #include "leds.h"
@@ -157,6 +158,21 @@ class ServerCallbacks : public NimBLEServerCallbacks {
   }
 };
 
+// Stable id of this board: the first 16 bytes of SHA-256("jimkhana-timer:" +
+// Bluetooth MAC) in hex. Lets timers be counted without sending the MAC itself.
+// Changing the prefix or the length makes every known timer look new.
+static String timerId(const uint8_t mac[6]) {
+  static const char prefix[] = "jimkhana-timer:";
+  uint8_t input[sizeof(prefix) - 1 + 6];
+  memcpy(input, prefix, sizeof(prefix) - 1);
+  memcpy(input + sizeof(prefix) - 1, mac, 6);
+  uint8_t hash[32];
+  mbedtls_sha256_ret(input, sizeof(input), hash, 0);
+  char hex[33];
+  for (int i = 0; i < 16; i++) snprintf(hex + i * 2, 3, "%02x", hash[i]);
+  return hex;
+}
+
 static void setupBle() {
   // "Jimkhana-XXXX", XXXX = last bytes of the Bluetooth address, so several
   // timers on one field can be told apart.
@@ -178,10 +194,11 @@ static void setupBle() {
   // What this timer measures with (the app stores it with every run) and which
   // protocol it speaks (the app checks it right after connecting).
   NimBLECharacteristic *info = service->createCharacteristic(INFO_UUID, NIMBLE_PROPERTY::READ);
-  static const char infoValue[] = "SENSOR " JK_SENSOR_MODEL
-                                  "\nPROTOCOL " JK_STR(JK_PROTOCOL_VERSION)
-                                  "\nFIRMWARE " JK_FIRMWARE_VERSION;
-  info->setValue(reinterpret_cast<const uint8_t *>(infoValue), sizeof(infoValue) - 1);  // without '\0'
+  const String infoValue = "SENSOR " JK_SENSOR_MODEL
+                           "\nPROTOCOL " JK_STR(JK_PROTOCOL_VERSION)
+                           "\nFIRMWARE " JK_FIRMWARE_VERSION
+                           "\nID " + timerId(mac);
+  info->setValue(reinterpret_cast<const uint8_t *>(infoValue.c_str()), infoValue.length());
   service->start();
   NimBLEAdvertising *adv = NimBLEDevice::getAdvertising();
   adv->addServiceUUID(SERVICE_UUID);

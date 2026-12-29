@@ -73,12 +73,19 @@ UTF-8 text, lines separated by a line break, in any order:
 |---|---|
 | `SENSOR <model>` | what the timer measures with: `IRBeam-NO`, `IRBeam-NC`, `HCSR04` (`JK_SENSOR_MODEL` in `firmware/include/config.h`) |
 | `PROTOCOL <n>` | protocol version, an integer (`JK_PROTOCOL_VERSION`), currently `1` |
-| `FIRMWARE <x.y.z>` | firmware version (`JK_FIRMWARE_VERSION`), shown to the user only |
+| `FIRMWARE <x.y.z>` | firmware version (`JK_FIRMWARE_VERSION`), shown in the app and sent with `ID` |
+| `ID <32 hex>` | id of the board: the first 16 bytes of SHA-256(`jimkhana-timer:` + the 6 bytes of the BLE MAC), lower case. Always the same for one board |
 
 The app reads Info after connecting and stores
 `sensor = "Jimkhana-<model>"` in every run (for a manual run without a timer:
 `Manual`). For firmware without this characteristic it is just `Jimkhana`. The
 app ignores lines it does not know.
+
+After connecting, the app sends `ID`, the sensor model, the firmware version and
+the connection time to the server, which keeps one record per timer (how many
+timers are in use and when each was last connected). The record has no link to
+the user. Firmware without the `ID` line is not counted. The hash hides the MAC
+from view but does not make it secret: MAC addresses can be tried one by one.
 
 ### Version check
 
