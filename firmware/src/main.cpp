@@ -25,11 +25,9 @@ static const uint32_t SENSOR_RETRY_MS = 1000;
 // reflector is being aimed does not start runs, ms.
 static const uint32_t REFLECTOR_OK_MS = 500;
 static const uint32_t BUTTON_DEBOUNCE_MS = 30;
-// Blue blinks while no phone is connected: one flash (bonded phone, waiting
-// for it) or two flashes (no bonds, pairing mode) every BLINK_PERIOD_MS.
+// No phone connected: one blue flash every BLINK_PERIOD_MS.
 static const uint32_t BLINK_PERIOD_MS = 2000;
 static const uint32_t BLINK_ON_MS = 150;
-static const uint32_t BLINK_GAP_MS = 150;
 // BLE reset confirmation: three quick blue blinks.
 static const int RESET_BLINKS = 3;
 static const uint32_t RESET_BLINK_MS = 200;
@@ -88,13 +86,7 @@ static void sendEvent(const String &msg) {
 static LedMode desiredLeds() {
   uint32_t now = millis();
   if (!bleConnected) {
-    uint32_t t = now % BLINK_PERIOD_MS;
-    bool on = t < BLINK_ON_MS;
-    if (NimBLEDevice::getNumBonds() == 0) {
-      uint32_t second = BLINK_ON_MS + BLINK_GAP_MS;
-      on = on || (t >= second && t < second + BLINK_ON_MS);
-    }
-    return on ? LedMode::Blue : LedMode::Off;
+    return now % BLINK_PERIOD_MS < BLINK_ON_MS ? LedMode::Blue : LedMode::Off;
   }
   if (state == State::SensorError || state == State::NoReflector) return LedMode::SensorError;
   if (awaitClear || (blockedSinceMs && now - blockedSinceMs >= NO_REFLECTION_MS)) {
@@ -145,8 +137,9 @@ class ServerCallbacks : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer *server, ble_gap_conn_desc *desc) override {
     bleConnected = true;
     bleJustConnected = true;
-    // Pair and bond (Just Works), so the timer remembers this phone.
-    NimBLEDevice::startSecurity(desc->conn_handle);
+    // Do not call startSecurity() here. Nothing in the service needs
+    // encryption, and if the phone does not finish the pairing, BLE drops the
+    // link after 30 s (SMP timeout), over and over.
   }
   void onDisconnect(NimBLEServer *server) override {
     bleConnected = server->getConnectedCount() > 0;
@@ -183,7 +176,8 @@ static void setupBle() {
   NimBLEDevice::init(name);
   Serial.printf("BLE name: %s\n", name);
   Serial.printf("Firmware %s, protocol %d\n", JK_FIRMWARE_VERSION, JK_PROTOCOL_VERSION);
-  NimBLEDevice::setSecurityAuth(true, false, true);  // bond, no MITM, SC
+  // Pairing is optional: only if the phone asks for it. Bond, no MITM, SC.
+  NimBLEDevice::setSecurityAuth(true, false, true);
   NimBLEDevice::setSecurityIOCap(BLE_HS_IO_NO_INPUT_OUTPUT);
   bleServer = NimBLEDevice::createServer();
   bleServer->setCallbacks(new ServerCallbacks());

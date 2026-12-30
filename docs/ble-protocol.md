@@ -20,9 +20,9 @@ The UUIDs and formats are preliminary and may change before firmware version 1.0
   advertising packet carries only the service UUID, so searching by UUID is more
   reliable. The app searches by UUID or by the `Jimkhana` prefix.
 - Advertising uses legacy BLE 4.x packets (on Android, scan with `legacy: true`).
-- After connecting, the timer requests Just Works pairing with bonding (no
-  MITM, Secure Connections) and remembers the phone. Holding the button for 3 s
-  erases all bonds.
+- No pairing is needed: the characteristics are open and the timer never asks
+  for it. If the phone starts pairing itself, the timer accepts (Just Works with
+  bonding). Holding the button for 3 s disconnects the phone and erases all bonds.
 - Without a connected phone the timer does not measure: gate crossings are
   ignored, and a run in progress is dropped without an event if the connection
   is lost.
