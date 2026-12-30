@@ -23,7 +23,7 @@ Any power bank rated for 1 A or more will do. If the power bank turns itself off
 2. Start a search in the app. The timer appears as **Jimkhana-XXXX**, where XXXX is the last characters of its address.
 3. Select it. As soon as the phone is connected, the blue blinking stops and the matrices switch to working mode: green at the front, red at the rear (or yellow if the reflector is not aligned yet).
 
-After the first connection the timer remembers the phone, and from then on it connects by itself whenever the app is open nearby.
+No pairing is needed. If the connection drops, the app reconnects by itself.
 
 ### How to tell whether there is a connection
 
@@ -32,8 +32,7 @@ Until a phone is connected, both matrices blink blue as a whole and timing does 
 | Matrices | What it means |
 |---|---|
 | not blinking blue, lit green/red/yellow | a phone is connected, working mode |
-| **double blue flash every 2 s** | pairing mode: the timer does not know any phone yet and is waiting for a new one |
-| **single blue flash every 2 s** | no connection: the timer remembers a phone and is waiting for it. Open the app near the timer |
+| **blue flash every 2 s** | no connection: the timer is waiting for a phone. Open the app near the timer |
 
 ### Resetting the connection
 
@@ -41,7 +40,7 @@ You need this if the timer connected to the wrong phone, if you want to connect 
 
 1. **Hold the button for 3 seconds.**
 2. The matrices blink blue as a whole three times.
-3. The timer disconnects the phone, forgets all pairings and enters pairing mode (double blue flash).
+3. The timer disconnects the phone, erases any pairings and waits for a phone again (blue flash every 2 s).
 4. Connect the phone you want again, as you did the first time.
 
 It is also best to delete the old "Jimkhana-XXXX" entry in the phone's Bluetooth settings.
@@ -84,8 +83,7 @@ For the first few seconds after the start, repeated crossings are not counted. T
 
 | Both matrices | State |
 |---|---|
-| double blue flash every 2 s | pairing mode: the timer does not know any phone and is waiting for a new one |
-| single blue flash every 2 s | no connection: the timer remembers a phone and is waiting for it |
+| blue flash every 2 s | no connection: the timer is waiting for a phone |
 | three quick blue blinks | Bluetooth reset done (button held for 3 s) |
 
 **Phone connected: working mode.**
@@ -124,7 +122,7 @@ For the first few seconds after the start, repeated crossings are not counted. T
 | Ready and run colours, red/red on a sensor error | done |
 | Short press = reset the run, 3 s hold = BLE reset that also erases bonds | done |
 | Three blue blinks on BLE reset | done |
-| No phone connected: both matrices blink blue (double flash = no bonds, single = bonded but not connected), timing does not work | done |
+| No phone connected: both matrices blink blue, timing does not work | done |
 | Red running column on the app's `WAIT` command, until `READY` | done |
 | Yellow when the beam is blocked for more than 2 s (no reflection) | done (IR beam only) |
-| `Jimkhana-XXXX` name and pairing (bonding), so that the timer remembers the phone | done |
+| `Jimkhana-XXXX` name, connection without pairing | done |
